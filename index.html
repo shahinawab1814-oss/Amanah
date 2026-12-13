@@ -1,0 +1,3598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#064e3b" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon-192.png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Amanah Khata" />
+  <title>Amanah — Family Khata &amp; Wealth Planner</title>
+  <style>
+    :root {
+      --emerald-dark: #064e3b;
+      --emerald-mid: #047857;
+      --emerald-bright: #059669;
+      --emerald-soft: #d1fae5;
+      --ivory-bg: #f7f5f0;
+      --surface: #ffffff;
+      --surface-warm: #f1ede4;
+      --border: #e4dfd3;
+      --gold: #d97706;
+      --gold-dark: #92400e;
+      --gold-soft: #fef3c7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --ink: #17211e;
+      --ink-sub: #4b5753;
+      --ink-muted: #76827e;
+      --r-lg: 16px;
+      --r-md: 12px;
+      --r-sm: 8px;
+      --shadow: 0 2px 10px rgba(6, 78, 59, 0.06);
+      --shadow-lg: 0 14px 36px rgba(6, 78, 59, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--ivory-bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 264px;
+      background: linear-gradient(180deg, #064e3b 0%, #032c21 100%);
+      color: #ecfdf5;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      padding: 1.2rem 0.95rem;
+      overflow-y: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.72rem;
+      padding-bottom: 1rem;
+      margin-bottom: 0.95rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-logo {
+      width: 40px; height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #032c21;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .brand-name { font-size: 1.2rem; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+    .brand-tag { font-size: 0.71rem; color: #a7f3d0; }
+
+    .nav-stack { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; }
+
+    .nav-btn {
+      display: flex; align-items: center; gap: 0.65rem;
+      padding: 0.66rem 0.85rem;
+      border-radius: var(--r-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: #d1fae5;
+      font-size: 0.86rem; font-weight: 600;
+      cursor: pointer; text-align: left;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.09); color: #fff; }
+    .nav-btn.active {
+      background: rgba(217, 119, 6, 0.25);
+      border-color: rgba(253, 230, 138, 0.45);
+      color: #fde68a;
+    }
+
+    .sidebar-bottom {
+      margin-top: 1rem; padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex; flex-direction: column; gap: 0.45rem;
+    }
+
+    .group-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(167, 243, 208, 0.25);
+      border-radius: var(--r-md);
+      padding: 0.6rem 0.72rem;
+      cursor: pointer;
+    }
+    .group-pill:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .rail-action {
+      padding: 0.5rem 0.7rem;
+      border-radius: var(--r-sm);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ecfdf5;
+      font-size: 0.76rem; font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .rail-action:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* MAIN SHELL */
+    .main-shell {
+      flex: 1;
+      margin-left: 264px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding-bottom: 5.5rem;
+    }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(247, 245, 240, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.35rem;
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .member-pills { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+
+    .m-pill {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.38rem 0.82rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-sub);
+      font-size: 0.8rem; font-weight: 600;
+      cursor: pointer;
+    }
+    .m-pill.active {
+      background: var(--emerald-dark);
+      color: #fff;
+      border-color: var(--emerald-dark);
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+    .topbar-right { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+
+    .wrap {
+      max-width: 1260px; width: 100%;
+      margin: 0 auto; padding: 1.35rem;
+      display: flex; flex-direction: column; gap: 1.3rem;
+    }
+
+    /* CARDS & GRIDS */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem; margin-bottom: 0.95rem; flex-wrap: wrap;
+    }
+
+    .card-title { font-size: 1.02rem; font-weight: 800; color: var(--ink); }
+    .card-sub { font-size: 0.78rem; color: var(--ink-muted); }
+
+    .g-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.95rem; }
+    .g-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.95rem; }
+    .g-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 1.1rem;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 0.25rem;
+    }
+    .kpi.emerald { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #6ee7b7; }
+    .kpi.gold { background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fcd34d; }
+
+    .kpi-lbl { font-size: 0.71rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-muted); }
+    .kpi-val { font-size: 1.42rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 0.75rem; color: var(--ink-sub); }
+
+    /* AI PENNY LOGGER */
+    .ai-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #0f513f 100%);
+      color: #fff;
+      border-radius: var(--r-lg);
+      padding: 1.2rem;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(253, 230, 138, 0.35);
+    }
+
+    .ai-bar { display: flex; gap: 0.55rem; margin-top: 0.7rem; flex-wrap: wrap; align-items: center; }
+
+    .ai-field {
+      flex: 1; min-width: 220px;
+      padding: 0.7rem 0.95rem;
+      border-radius: var(--r-md);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.13);
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .ai-field::placeholder { color: rgba(236, 253, 245, 0.68); }
+    .ai-field:focus { border-color: #fde68a; background: rgba(255, 255, 255, 0.18); }
+
+    .dc-pills {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--r-md);
+      padding: 3px;
+      gap: 3px;
+    }
+    .dc-pills.light { background: var(--surface-warm); border-color: var(--border); width: 100%; }
+
+    .dc-opt {
+      padding: 0.45rem 0.8rem;
+      border-radius: 9px;
+      border: none;
+      font-size: 0.79rem; font-weight: 700;
+      cursor: pointer;
+      color: rgba(255, 255, 255, 0.82);
+      background: transparent;
+      flex: 1; text-align: center;
+    }
+    .dc-pills.light .dc-opt { color: var(--ink-sub); }
+    .dc-opt.debit-on { background: var(--red); color: #fff !important; }
+    .dc-opt.credit-on { background: var(--emerald-bright); color: #fff !important; }
+
+    .ai-preview {
+      margin-top: 0.7rem;
+      padding: 0.58rem 0.85rem;
+      border-radius: var(--r-md);
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(253, 230, 138, 0.42);
+      display: none;
+      align-items: center; justify-content: space-between;
+      gap: 0.65rem; flex-wrap: wrap;
+      font-size: 0.8rem;
+    }
+
+    /* BUTTONS & FORM ELEMENTS */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      padding: 0.52rem 0.9rem;
+      border-radius: var(--r-md);
+      font-size: 0.82rem; font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .btn:hover { opacity: 0.93; }
+    .btn-primary { background: var(--emerald-dark); color: #fff; }
+    .btn-emerald { background: var(--emerald-bright); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-outline { background: var(--surface); border-color: var(--border); color: var(--ink); }
+    .btn-outline:hover { background: var(--surface-warm); }
+    .btn-danger { background: var(--red-soft); color: var(--red); }
+    .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.76rem; border-radius: var(--r-sm); }
+
+    .fg { display: flex; flex-direction: column; gap: 0.25rem; }
+    .fl { font-size: 0.74rem; font-weight: 700; color: var(--ink-sub); }
+    .inp {
+      padding: 0.52rem 0.72rem;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.84rem;
+      outline: none;
+      width: 100%;
+    }
+    .inp:focus { border-color: var(--emerald-bright); }
+
+    .badge {
+      display: inline-flex; align-items: center;
+      padding: 0.18rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.7rem; font-weight: 700;
+    }
+    .b-emerald { background: var(--emerald-soft); color: var(--emerald-dark); }
+    .b-gold { background: var(--gold-soft); color: var(--gold-dark); }
+    .b-red { background: var(--red-soft); color: var(--red); }
+    .b-warm { background: var(--surface-warm); color: var(--ink-sub); }
+
+    .bar-bg { width: 100%; height: 9px; background: var(--surface-warm); border-radius: 999px; overflow: hidden; }
+    .bar-fg { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    .notice {
+      padding: 0.72rem 0.95rem;
+      border-radius: var(--r-md);
+      font-size: 0.81rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.65rem; flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+    .n-info { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; }
+    .n-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+    .n-danger { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+    /* TABLES */
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+    th {
+      text-align: left; padding: 0.65rem 0.75rem;
+      background: var(--surface-warm); color: var(--ink-sub);
+      font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.04em;
+      font-weight: 700; border-bottom: 1px solid var(--border);
+    }
+    td { padding: 0.68rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+
+    /* PURE CSS HORIZONTAL BAR VISUALS (ZERO COMPLEX SVG RISK) */
+    .cat-bar-row { display: flex; flex-direction: column; gap: 0.28rem; margin-bottom: 0.75rem; }
+    .cat-bar-head { display: flex; justify-content: space-between; font-size: 0.81rem; }
+
+    /* MODALS & GATEWAY */
+    .modal-bg {
+      position: fixed; inset: 0;
+      background: rgba(3, 44, 33, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      background: var(--ivory-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      max-width: 560px; width: 100%;
+      max-height: 92vh; overflow-y: auto;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .gateway-bg {
+      position: fixed; inset: 0;
+      background: linear-gradient(135deg, #032c21 0%, #064e3b 55%, #0f513f 100%);
+      z-index: 100;
+      display: none; align-items: center; justify-content: center;
+      padding: 1rem; overflow-y: auto;
+    }
+    .gateway-bg.open { display: flex; }
+
+    .gateway-card {
+      background: var(--ivory-bg);
+      border: 1px solid rgba(253, 230, 138, 0.4);
+      border-radius: 20px;
+      max-width: 540px; width: 100%;
+      padding: 1.6rem;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .role-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+    .role-card {
+      padding: 0.8rem 0.5rem;
+      border-radius: var(--r-md);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      text-align: center; cursor: pointer;
+    }
+    .role-card.selected { border-color: var(--emerald-dark); background: var(--emerald-soft); }
+
+    .staple-btn {
+      padding: 0.36rem 0.68rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.75rem; font-weight: 700;
+      cursor: pointer;
+    }
+    .staple-btn:hover { background: var(--emerald-soft); border-color: var(--emerald-bright); color: var(--emerald-dark); }
+
+    .toast-stack {
+      position: fixed; top: 1rem; right: 1rem; z-index: 120;
+      display: flex; flex-direction: column; gap: 0.45rem;
+      pointer-events: none;
+    }
+    .toast-msg {
+      background: var(--emerald-dark);
+      color: #fff;
+      padding: 0.7rem 1rem;
+      border-radius: var(--r-md);
+      font-size: 0.83rem; font-weight: 600;
+      border-left: 4px solid #f59e0b;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    /* MOBILE BOTTOM NAV */
+    .mobile-bar {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #032c21;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 45;
+      padding: 0.35rem 0.2rem;
+      justify-content: space-around;
+    }
+    .mob-btn {
+      background: transparent; border: none;
+      color: #a7f3d0;
+      display: flex; flex-direction: column; align-items: center; gap: 0.12rem;
+      font-size: 0.64rem; font-weight: 700;
+      padding: 0.3rem 0.32rem; border-radius: 8px;
+      cursor: pointer;
+    }
+    .mob-btn.active { color: #fde68a; background: rgba(255, 255, 255, 0.12); }
+
+    @media (max-width: 1024px) {
+      .g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .sidebar { display: none; }
+      .main-shell { margin-left: 0; }
+      .mobile-bar { display: flex; }
+      .g-2, .g-3 { grid-template-columns: minmax(0, 1fr); }
+      .wrap { padding: 0.95rem; }
+    }
+    @media (max-width: 480px) {
+      .g-4 { grid-template-columns: minmax(0, 1fr); }
+      .role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <!-- ===================================================================== -->
+  <!-- GOOGLE SIGN-IN & ISOLATED FAMILY GROUP GATEWAY                        -->
+  <!-- ===================================================================== -->
+  <div id="auth-gateway" class="gateway-bg">
+    <div class="gateway-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem; margin-bottom:1rem;">
+        <div style="display:flex; align-items:center; gap:0.7rem;">
+          <div class="brand-logo">أ</div>
+          <div>
+            <div style="font-size:1.22rem; font-weight:800; color:var(--emerald-dark);">Amanah Family Khata</div>
+            <div style="font-size:0.75rem; color:var(--ink-sub);">Google Sign-In • Role Attribution • Private Isolated Family Groups</div>
+          </div>
+        </div>
+        <button id="gw-close-btn" type="button" class="btn btn-outline btn-sm" onclick="AmanahApp.closeGateway()">✕ Close</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:0.9rem;">
+        <!-- 1. Google Account -->
+        <div style="padding:0.9rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md);">
+          <div style="font-size:0.79rem; font-weight:800; color:var(--emerald-dark); margin-bottom:0.45rem;">1. Google Account Sign-In</div>
+          <div id="gw-google-status" style="display:none; padding:0.55rem 0.75rem; background:var(--emerald-soft); border-radius:var(--r-sm); font-size:0.8rem; color:var(--emerald-dark); justify-content:space-between; align-items:center; margin-bottom:0.5rem;"></div>
+          <div class="g-2">
+            <div class="fg">
+              <label class="fl">Your Display Name</label>
+              <input type="text" id="gw-gname" class="inp" placeholder="e.g., Ahad / Fatima / Zayd" />
+            </div>
+            <div class="fg">
+              <label class="fl">Google Email (@gmail.com)</label>
+              <input type="email" id="gw-gmail" class="inp" placeholder="name@gmail.com" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" style="width:100%; margin-top:0.55rem; font-weight:700;" onclick="AmanahApp.saveGoogleProfile()">
+            <span style="color:#4285F4; font-weight:900; font-size:0.95rem;">G</span> Link Google Account
+          </button>
+        </div>
+
+        <!-- 2. Private Family Group Isolation -->
+        <div style="padding:0.9rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+            <span style="font-size:0.79rem; font-weight:800; color:var(--emerald-dark);">2. Private Family Group (Zero Cross-Visibility)</span>
+            <span class="badge b-emerald">Isolated Ledger</span>
+          </div>
+          <p style="font-size:0.74rem; color:var(--ink-sub); margin-bottom:0.55rem;">
+            Each Family Group has its own private storage partition. Friends who create their own group will never see your family's expenses, and you will never see theirs.
+          </p>
+          <div style="display:flex; gap:0.4rem; margin-bottom:0.6rem;">
+            <button type="button" id="gw-tab-join" class="btn btn-primary btn-sm" style="flex:1;" onclick="AmanahApp.setGwMode('join')">Join Family Group</button>
+            <button type="button" id="gw-tab-create" class="btn btn-outline btn-sm" style="flex:1;" onclick="AmanahApp.setGwMode('create')">+ Create New Friend / Family Group</button>
+          </div>
+
+          <div id="gw-join-box" class="g-2">
+            <div class="fg">
+              <label class="fl">Family Group ID</label>
+              <input type="text" id="gw-grp-id" class="inp" value="FAM-AHAD-786" style="font-family:monospace; font-weight:700; text-transform:uppercase;" />
+            </div>
+            <div class="fg">
+              <label class="fl">Group Passcode</label>
+              <input type="password" id="gw-grp-pass" class="inp" value="7860" />
+            </div>
+          </div>
+
+          <div id="gw-create-box" style="display:none; flex-direction:column; gap:0.5rem;">
+            <div class="g-2">
+              <div class="fg">
+                <label class="fl">New Family / Friend Group Name</label>
+                <input type="text" id="gw-new-gname" class="inp" placeholder="e.g., Bilal's Family Khata" />
+              </div>
+              <div class="fg">
+                <label class="fl">Secret Group Passcode</label>
+                <input type="text" id="gw-new-gpass" class="inp" placeholder="e.g., 4321" />
+              </div>
+            </div>
+            <div style="font-size:0.72rem; color:var(--ink-muted);">Starts with a clean ₹0 ledger visible only to your new group.</div>
+          </div>
+        </div>
+
+        <!-- 3. Who is Logging In? -->
+        <div style="padding:0.9rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md);">
+          <div style="font-size:0.79rem; font-weight:800; color:var(--emerald-dark); margin-bottom:0.5rem;">3. Who is Logging In Right Now?</div>
+          <div class="role-grid" id="gw-role-grid"></div>
+        </div>
+
+        <button type="button" class="btn btn-emerald" style="padding:0.78rem; font-size:0.94rem; font-weight:800;" onclick="AmanahApp.submitGateway()">
+          Enter Private Family Khata →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DESKTOP SIDEBAR                                                       -->
+  <!-- ===================================================================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">أ</div>
+      <div>
+        <div class="brand-name">Amanah</div>
+        <div class="brand-tag">Family Khata &amp; Wealth</div>
+      </div>
+    </div>
+
+    <nav class="nav-stack">
+      <button class="nav-btn active" data-tab="dashboard" onclick="AmanahApp.switchTab('dashboard')">📊 Dashboard</button>
+      <button class="nav-btn" data-tab="ledger" onclick="AmanahApp.switchTab('ledger')">📒 Household Khata</button>
+      <button class="nav-btn" data-tab="groceries" onclick="AmanahApp.switchTab('groceries')">🛒 Groceries &amp; Pantry</button>
+      <button class="nav-btn" data-tab="pocket" onclick="AmanahApp.switchTab('pocket')">👛 Pocket Money Khatas</button>
+      <button class="nav-btn" data-tab="salary" onclick="AmanahApp.switchTab('salary')">💰 Salary &amp; Monthly Goals</button>
+      <button class="nav-btn" data-tab="debts" onclick="AmanahApp.switchTab('debts')">📅 Debts &amp; Rotation</button>
+      <button class="nav-btn" data-tab="savings" onclick="AmanahApp.switchTab('savings')">🏦 Savings Wallet</button>
+      <button class="nav-btn" data-tab="zakat" onclick="AmanahApp.switchTab('zakat')">🌙 Zakat &amp; Sadaqah</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="group-pill" onclick="AmanahApp.openGateway(true)">
+        <div style="display:flex; justify-content:space-between; font-size:0.74rem; font-weight:700; color:#a7f3d0;">
+          <span id="sb-role-lbl">👨🏽‍💼 Husband (Ahad)</span>
+          <span>Switch ⇄</span>
+        </div>
+        <div id="sb-email-lbl" style="font-size:0.69rem; color:#d1fae5; opacity:0.85; margin-top:2px; overflow:hidden; text-overflow:ellipsis;">ahad.family@gmail.com</div>
+        <div id="sb-grp-lbl" style="font-size:0.72rem; color:#fde68a; font-weight:700; margin-top:2px; font-family:monospace;">Group: FAM-AHAD-786</div>
+      </div>
+      <button class="rail-action" style="background:rgba(217,119,6,0.24); border-color:rgba(253,230,138,0.4); color:#fde68a;" onclick="AmanahApp.openRolloverModal()">🗓 1st-of-Month Rollover</button>
+      <button class="rail-action" style="background:rgba(5,150,105,0.22); border-color:rgba(110,231,183,0.4); color:#a7f3d0;" onclick="AmanahApp.openInstallModal()">📲 Install App (PWA)</button>
+      <button class="rail-action" onclick="AmanahApp.exportJSON()">⬇ Export JSON Backup</button>
+      <button class="rail-action" onclick="document.getElementById('import-json-file').click()">⬆ Import JSON Backup</button>
+      <button class="rail-action" onclick="AmanahApp.openModal('modal-reset')">⚙ Demo / Fresh Reset</button>
+      <input type="file" id="import-json-file" accept=".json" style="display:none" onchange="AmanahApp.importJSON(event)" />
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MOBILE BOTTOM NAVIGATION                                              -->
+  <!-- ===================================================================== -->
+  <nav class="mobile-bar">
+    <button class="mob-btn active" data-tab="dashboard" onclick="AmanahApp.switchTab('dashboard')">📊<span>Home</span></button>
+    <button class="mob-btn" data-tab="ledger" onclick="AmanahApp.switchTab('ledger')">📒<span>Khata</span></button>
+    <button class="mob-btn" data-tab="groceries" onclick="AmanahApp.switchTab('groceries')">🛒<span>Grocery</span></button>
+    <button class="mob-btn" data-tab="pocket" onclick="AmanahApp.switchTab('pocket')">👛<span>Pocket</span></button>
+    <button class="mob-btn" data-tab="salary" onclick="AmanahApp.switchTab('salary')">💰<span>Goals</span></button>
+    <button class="mob-btn" data-tab="debts" onclick="AmanahApp.switchTab('debts')">📅<span>Debts</span></button>
+    <button class="mob-btn" data-tab="savings" onclick="AmanahApp.switchTab('savings')">🏦<span>Savings</span></button>
+    <button class="mob-btn" data-tab="zakat" onclick="AmanahApp.switchTab('zakat')">🌙<span>Zakat</span></button>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE                                                        -->
+  <!-- ===================================================================== -->
+  <div class="main-shell">
+    <header class="topbar">
+      <div class="member-pills" id="top-member-pills"></div>
+
+      <div class="topbar-right">
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.openGateway(true)">
+          <span style="color:#4285F4; font-weight:900;">G</span>
+          <span id="top-role-badge">Husband • FAM-AHAD-786</span>
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.openSyncModal()">⇄ Invite / Sync</button>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.openInstallModal()">📲 Install</button>
+        <button class="btn btn-gold btn-sm" onclick="AmanahApp.openRolloverModal()">🗓 Rollover</button>
+        <select id="global-month" class="inp" style="width:auto; font-weight:700;" onchange="AmanahApp.setMonth(this.value)"></select>
+        <button class="btn btn-emerald btn-sm" onclick="AmanahApp.openGivePocketModal()">🎁 Give Pocket Money</button>
+        <button class="btn btn-primary btn-sm" onclick="AmanahApp.openTxModal()">+ Record Entry</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+
+      <!-- ================================================================= -->
+      <!-- PANEL 1: DASHBOARD                                                -->
+      <!-- ================================================================= -->
+      <section id="panel-dashboard" class="panel active">
+        <div id="dash-alerts"></div>
+
+        <!-- SMART AI PENNY LOGGER -->
+        <div class="ai-banner">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <div>
+              <div style="font-size:1.02rem; font-weight:800; color:#fde68a;">✦ Smart AI Penny Logger (Debited &amp; Credited)</div>
+              <div style="font-size:0.78rem; color:#d1fae5;">
+                Type naturally: <em>"480 milk and fruits"</em>, <em>"Doctor visit 750"</em>, <em>"Credited 90000 salary"</em>, <em>"Paid 5000 to Uncle Tariq"</em>, or <em>"Sadaqah 250"</em>
+              </div>
+            </div>
+            <span id="ai-logger-who" class="badge b-gold">Logging as: Ahad (Husband)</span>
+          </div>
+
+          <div class="ai-bar">
+            <div class="dc-pills">
+              <button type="button" class="dc-opt debit-on" id="ai-btn-debit" onclick="AmanahApp.setSmartDir('debited')">− Debited</button>
+              <button type="button" class="dc-opt" id="ai-btn-credit" onclick="AmanahApp.setSmartDir('credited')">+ Credited</button>
+            </div>
+            <input type="text" id="ai-text" class="ai-field" placeholder="Describe any expense, income, debt payment, or charity..." oninput="AmanahApp.previewSmart(true)" onkeydown="if(event.key==='Enter') AmanahApp.commitSmart()" />
+            <button type="button" class="btn btn-gold" onclick="AmanahApp.commitSmart()">Log Entry</button>
+            <button type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.3);" onclick="AmanahApp.editSmartModal()">More Options</button>
+          </div>
+          <div id="ai-preview-bar" class="ai-preview"></div>
+        </div>
+
+        <!-- 4 KPI CARDS -->
+        <div class="g-4" id="dash-kpis"></div>
+
+        <!-- CATEGORY DISTRIBUTION & CASHFLOW -->
+        <div class="g-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Category Spending Breakdown</div>
+                <div class="card-sub">Monthly debited distribution across household categories</div>
+              </div>
+              <span id="dash-cat-month" class="badge b-emerald">Month</span>
+            </div>
+            <div id="dash-cat-bars"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Monthly Cashflow &amp; Surplus Summary</div>
+                <div class="card-sub">Credited vs. Living Spend vs. Debt Paid vs. Unspent Leftover</div>
+              </div>
+            </div>
+            <div id="dash-flow-bars"></div>
+          </div>
+        </div>
+
+        <!-- POCKET MONEY OVERVIEW & RECENT ENTRIES -->
+        <div class="g-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Wife &amp; Kids Personal Pocket Money Khatas</div>
+                <div class="card-sub">Separate pocket money balances, spending &amp; personal savings</div>
+              </div>
+              <button class="btn btn-emerald btn-sm" onclick="AmanahApp.openGivePocketModal()">+ Give Pocket Money</button>
+            </div>
+            <div id="dash-pocket-list" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Recent Household Khata Entries</div>
+                <div class="card-sub">Latest debited &amp; credited transactions with member attribution</div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="AmanahApp.switchTab('ledger')">Full Khata →</button>
+            </div>
+            <div id="dash-recent-list" style="display:flex; flex-direction:column; gap:0.55rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PANEL 2: HOUSEHOLD KHATA LEDGER                                   -->
+      <!-- ================================================================= -->
+      <section id="panel-ledger" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Household Khata Book (Complete Ledger)</div>
+              <div class="card-sub">Every rupee recorded with explicit − Debited / + Credited flow, Google account &amp; role tag</div>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="AmanahApp.exportCSV()">⬇ Export CSV</button>
+              <button class="btn btn-primary btn-sm" onclick="AmanahApp.openTxModal()">+ Record Entry</button>
+            </div>
+          </div>
+
+          <div class="g-4" style="margin-bottom:0.95rem;">
+            <div class="fg">
+              <label class="fl">Search Particulars / Ref</label>
+              <input type="text" id="flt-q" class="inp" placeholder="Search milk, salary, debt..." oninput="AmanahApp.renderLedger()" />
+            </div>
+            <div class="fg">
+              <label class="fl">Family Member</label>
+              <select id="flt-mem" class="inp" onchange="AmanahApp.renderLedger()"></select>
+            </div>
+            <div class="fg">
+              <label class="fl">Category</label>
+              <select id="flt-cat" class="inp" onchange="AmanahApp.renderLedger()"></select>
+            </div>
+            <div class="fg">
+              <label class="fl">Flow Direction</label>
+              <select id="flt-dir" class="inp" onchange="AmanahApp.renderLedger()">
+                <option value="ALL">All (Debited &amp; Credited)</option>
+                <option value="debited">− Debited Only</option>
+                <option value="credited">+ Credited Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Flow</th>
+                  <th>Logged By</th>
+                  <th>Particulars &amp; Mode</th>
+                  <th>Category</th>
+                  <th style="text-align:right;">Amount (₹)</th>
+                  <th style="text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ledger-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PANEL 3: GROCERIES & PANTRY (MONTHLY AVERAGE & STRICT CAP)        -->
+      <!-- ================================================================= -->
+      <section id="panel-groceries" class="panel">
+        <div class="g-4" id="grocery-kpis"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Strict Monthly Grocery Cap &amp; Historical Average Control</div>
+              <div class="card-sub">Enforce a strict monthly ceiling based on your actual average spend on Sugar, Tea Powder, Ginger, Vegetables &amp; Staples</div>
+            </div>
+            <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+              <span class="fl">Strict Cap (₹):</span>
+              <input type="number" id="gr-cap-inp" class="inp" style="width:125px; font-weight:800;" oninput="AmanahApp.setGroceryCap(this.value)" />
+              <button type="button" class="btn btn-emerald btn-sm" onclick="AmanahApp.lockCapToAverage()">⚡ Lock Cap to Monthly Average</button>
+            </div>
+          </div>
+          <div id="grocery-cap-bar"></div>
+        </div>
+
+        <div class="g-2">
+          <!-- Log Grocery Item -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Log Grocery &amp; Pantry Item</div>
+                <div class="card-sub">Tap a staple chip or type any item — auto-records in Pantry &amp; Household Khata</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.38rem; margin-bottom:0.85rem;">
+              <button type="button" class="staple-btn" onclick="AmanahApp.fillStaple('Sugar','kg',46)">🍬 Sugar</button>
+              <button type="button" class="staple-btn" onclick="AmanahApp.fillStaple('Tea Powder','g',160)">🍵 Tea Powder</button>
+              <button type="button" class="staple-btn" onclick="AmanahApp.fillStaple('Ginger','g',45)">🫚 Ginger</button>
+              <button type="button" class="staple-btn" onclick="AmanahApp.fillStaple('Vegetables','kg',180)">🥬 Vegetables</button>
+              <button type="button" class="staple-btn" onclick="AmanahApp.fillStaple('Milk & Curd','L',72)">🥛 Milk &amp; Curd</button>
+              <button type="button" class="staple-btn" onclick="AmanahApp.fillStaple('Rice & Wheat Atta','kg',550)">🌾 Rice &amp; Atta</button>
+              <button type="button" class="staple-btn" onclick="AmanahApp.fillStaple('Cooking Oil','L',145)">🫒 Cooking Oil</button>
+              <button type="button" class="staple-btn" onclick="AmanahApp.fillStaple('Onion & Garlic','kg',110)">🧅 Onion &amp; Garlic</button>
+              <button type="button" class="staple-btn" onclick="AmanahApp.fillStaple('Fruits','kg',220)">🍎 Fruits</button>
+              <button type="button" class="staple-btn" onclick="AmanahApp.fillStaple('Spices & Masala','pack',95)">🌶 Spices &amp; Masala</button>
+            </div>
+
+            <form onsubmit="AmanahApp.addGrocery(event)" style="display:flex; flex-direction:column; gap:0.75rem;">
+              <div class="g-2">
+                <div class="fg">
+                  <label class="fl">Item Name</label>
+                  <input type="text" id="gr-name" class="inp" placeholder="e.g., Sugar, Tea Powder, Ginger, Vegetables" required />
+                </div>
+                <div class="fg">
+                  <label class="fl">Quantity &amp; Unit</label>
+                  <div style="display:flex; gap:0.35rem;">
+                    <input type="number" id="gr-qty" class="inp" step="0.01" min="0.01" value="1" required />
+                    <select id="gr-unit" class="inp" style="width:88px;">
+                      <option value="kg">kg</option>
+                      <option value="g">g</option>
+                      <option value="L">L</option>
+                      <option value="pcs">pcs</option>
+                      <option value="pack">pack</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="g-3">
+                <div class="fg">
+                  <label class="fl">Amount (₹)</label>
+                  <input type="number" id="gr-price" class="inp" step="0.01" min="1" required />
+                </div>
+                <div class="fg">
+                  <label class="fl">Date</label>
+                  <input type="date" id="gr-date" class="inp" required />
+                </div>
+                <div class="fg">
+                  <label class="fl">Bought By</label>
+                  <select id="gr-mem" class="inp"></select>
+                </div>
+              </div>
+
+              <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.79rem; font-weight:600; cursor:pointer;">
+                <input type="checkbox" id="gr-sync" checked />
+                Also log as − Debited under Groceries &amp; Food in Household Khata
+              </label>
+
+              <button type="submit" class="btn btn-primary">+ Record Grocery Item</button>
+            </form>
+          </div>
+
+          <!-- Per-Item Monthly Average -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Per-Item Monthly Average &amp; Consumption</div>
+                <div class="card-sub">Average monthly rupee spend &amp; total quantity per staple</div>
+              </div>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Staple Item</th>
+                    <th style="text-align:right;">This Month</th>
+                    <th style="text-align:right;">Monthly Avg</th>
+                    <th style="text-align:right;">Total Qty</th>
+                  </tr>
+                </thead>
+                <tbody id="grocery-avg-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Grocery Log -->
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Grocery &amp; Vegetable Purchase Log (<span id="gr-month-lbl"></span>)</div>
+              <div class="card-sub">Every individual grocery purchase recorded by Husband, Wife, or Kids</div>
+            </div>
+            <select id="gr-filter" class="inp" style="width:auto;" onchange="AmanahApp.renderGroceries()">
+              <option value="ALL">All Grocery Items</option>
+            </select>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Item</th>
+                  <th>Quantity</th>
+                  <th>Logged By</th>
+                  <th style="text-align:right;">Amount (₹)</th>
+                  <th style="text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="grocery-log-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PANEL 4: POCKET MONEY KHATAS (WIFE & KIDS SEPARATE LEDGERS)       -->
+      <!-- ================================================================= -->
+      <section id="panel-pocket" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Personal Pocket Money Khatas (Wife, Kids &amp; Family)</div>
+              <div class="card-sub">Isolated ledger per family member: tracks pocket money received, where every rupee was spent &amp; personal savings</div>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <button class="btn btn-emerald btn-sm" onclick="AmanahApp.openGivePocketModal()">🎁 Give Pocket Money</button>
+              <button class="btn btn-outline btn-sm" onclick="AmanahApp.openMemberModal()">+ Add Member</button>
+            </div>
+          </div>
+
+          <div id="pocket-member-tabs" style="display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:1rem;"></div>
+          <div class="g-4" id="pocket-kpis" style="margin-bottom:1.15rem;"></div>
+
+          <div style="padding:1rem; background:var(--ivory-bg); border:1px solid var(--border); border-radius:var(--r-md); margin-bottom:1.15rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.7rem;">
+              <div style="font-weight:800; font-size:0.9rem;" id="pk-form-head">Record Personal Spend</div>
+              <button type="button" class="btn btn-gold btn-sm" onclick="AmanahApp.sweepPocketToSavings()">💰 Sweep Unspent Balance to Personal Savings</button>
+            </div>
+
+            <form onsubmit="AmanahApp.addPocketSpend(event)" class="g-4" style="align-items:end;">
+              <div class="fg">
+                <label class="fl">Personal Category</label>
+                <select id="pk-cat" class="inp">
+                  <option value="Personal Shopping & Apparel">Personal Shopping &amp; Apparel</option>
+                  <option value="Skincare & Wellness">Skincare &amp; Wellness</option>
+                  <option value="Cafes, Snacks & Treats">Cafes, Snacks &amp; Treats</option>
+                  <option value="Kids Toys, Books & Stationery">Kids Toys, Books &amp; Stationery</option>
+                  <option value="Gifts & Family">Gifts &amp; Family</option>
+                  <option value="Personal Sadaqah">Personal Sadaqah</option>
+                  <option value="Other Personal">Other Personal Spend</option>
+                </select>
+              </div>
+              <div class="fg">
+                <label class="fl">Amount Spent (₹)</label>
+                <input type="number" id="pk-amt" class="inp" min="1" step="0.01" required />
+              </div>
+              <div class="fg">
+                <label class="fl">Where Spent / Item Note</label>
+                <input type="text" id="pk-note" class="inp" placeholder="e.g., Kurti, Stationery, Treats..." required />
+              </div>
+              <div style="display:flex; gap:0.4rem;">
+                <input type="date" id="pk-date" class="inp" required />
+                <button type="submit" class="btn btn-primary">Record</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Type</th>
+                  <th>Category</th>
+                  <th>Where Spent / Source Note</th>
+                  <th style="text-align:right;">Amount (₹)</th>
+                  <th style="text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="pocket-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PANEL 5: SALARY & MONTHLY GOALS                                   -->
+      <!-- ================================================================= -->
+      <section id="panel-salary" class="panel">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Salary &amp; Monthly Category Goals (<span id="sal-month-lbl"></span>)</div>
+              <div class="card-sub">Record salary received, set category goals &amp; close the month on the 1st to sweep leftover into Savings</div>
+            </div>
+            <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+              <span class="fl">Monthly Salary (₹):</span>
+              <input type="number" id="sal-inp" class="inp" style="width:135px; font-weight:800;" oninput="AmanahApp.updateSalary(this.value)" />
+              <button type="button" class="btn btn-emerald" onclick="AmanahApp.creditSalaryNow()">+ Credit Salary Now</button>
+              <button type="button" class="btn btn-gold" onclick="AmanahApp.openRolloverModal()">🗓 Close Month &amp; Sweep</button>
+            </div>
+          </div>
+
+          <div id="sal-balance-notice" class="notice n-info" style="margin-bottom:1rem;"></div>
+          <div class="g-2" id="sal-buckets-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PANEL 6: DEBTS & ROTATION                                         -->
+      <!-- ================================================================= -->
+      <section id="panel-debts" class="panel">
+        <div class="g-3" id="debt-kpis"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Month-by-Month Creditor Rotation Schedule</div>
+              <div class="card-sub">Plan who gets paid This Month vs. Next Month, and pay via Current Month Budget + Savings Wallet split</div>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <select id="rot-filter" class="inp" style="width:auto;" onchange="AmanahApp.renderDebts()">
+                <option value="ALL">All Scheduled Months</option>
+                <option value="THIS">This Month</option>
+                <option value="NEXT">Next Month</option>
+              </select>
+              <button class="btn btn-outline btn-sm" onclick="AmanahApp.openScheduleModal()">+ Schedule Turn</button>
+              <button class="btn btn-primary btn-sm" onclick="AmanahApp.openModal('modal-creditor')">+ Add Creditor</button>
+            </div>
+          </div>
+          <div id="rot-list" style="display:flex; flex-direction:column; gap:0.7rem;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Creditor Directory &amp; Payment History</div>
+              <div class="card-sub">Total owed, paid so far, remaining balance &amp; Current Month vs. Savings Wallet split history</div>
+            </div>
+          </div>
+          <div class="g-2" id="cred-grid"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PANEL 7: SAVINGS WALLET                                           -->
+      <!-- ================================================================= -->
+      <section id="panel-savings" class="panel">
+        <div class="g-3" id="sav-kpis"></div>
+
+        <div class="g-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Annual Savings Goal Progress (<span id="sav-yr-lbl">2026</span>)</div>
+                <div class="card-sub">Current year accumulated savings vs. your annual target</div>
+              </div>
+              <button class="btn btn-emerald btn-sm" onclick="AmanahApp.openSavingsDeposit()">+ Deposit to Wallet</button>
+            </div>
+
+            <div class="fg" style="margin-bottom:0.85rem;">
+              <label class="fl">Annual Savings Goal Target (₹)</label>
+              <div style="display:flex; gap:0.45rem;">
+                <input type="number" id="sav-goal-inp" class="inp" style="font-weight:800;" oninput="AmanahApp.updateAnnualGoal(this.value)" />
+                <button class="btn btn-gold btn-sm" onclick="AmanahApp.openRolloverModal()">Sweep Month Surplus</button>
+              </div>
+            </div>
+
+            <div id="sav-goal-bar"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Master Savings Wallet Ledger</div>
+                <div class="card-sub">Month-End Surplus Sweeps, Direct Deposits &amp; Debt Payoff Uses</div>
+              </div>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Activity / Source</th>
+                    <th style="text-align:right;">Amount (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="sav-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- PANEL 8: ZAKAT & SADAQAH (ISOLATED SACRED LEDGER)                 -->
+      <!-- ================================================================= -->
+      <section id="panel-zakat" class="panel">
+        <div class="g-3" id="sacred-kpis"></div>
+
+        <div class="g-2">
+          <!-- Zakat Calculator -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Islamic Zakat Calculator (2.5%)</div>
+                <div class="card-sub">Evaluate Nisab threshold &amp; calculate annual Zakat obligation</div>
+              </div>
+              <select id="zk-nisab" class="inp" style="width:auto; font-weight:700;" onchange="AmanahApp.calcZakat()">
+                <option value="silver">Silver Nisab (612.36g)</option>
+                <option value="gold">Gold Nisab (87.48g)</option>
+              </select>
+            </div>
+
+            <div class="g-2" style="margin-bottom:0.75rem;">
+              <div class="fg">
+                <label class="fl">Silver Rate (₹ / gram)</label>
+                <input type="number" id="zk-srate" class="inp" value="95" oninput="AmanahApp.calcZakat()" />
+              </div>
+              <div class="fg">
+                <label class="fl">Gold 24K Rate (₹ / gram)</label>
+                <input type="number" id="zk-grate" class="inp" value="7850" oninput="AmanahApp.calcZakat()" />
+              </div>
+              <div class="fg">
+                <label class="fl">Cash &amp; Bank Balances (₹)</label>
+                <input type="number" id="zk-cash" class="inp" value="0" oninput="AmanahApp.calcZakat()" />
+              </div>
+              <div class="fg">
+                <label class="fl">Investments / Mutual Funds (₹)</label>
+                <input type="number" id="zk-inv" class="inp" value="0" oninput="AmanahApp.calcZakat()" />
+              </div>
+              <div class="fg">
+                <label class="fl">Gold Weight (grams)</label>
+                <input type="number" id="zk-gg" class="inp" value="0" oninput="AmanahApp.calcZakat()" />
+              </div>
+              <div class="fg">
+                <label class="fl">Silver Weight (grams)</label>
+                <input type="number" id="zk-sg" class="inp" value="0" oninput="AmanahApp.calcZakat()" />
+              </div>
+              <div class="fg">
+                <label class="fl">Business Inventory / Stock (₹)</label>
+                <input type="number" id="zk-stock" class="inp" value="0" oninput="AmanahApp.calcZakat()" />
+              </div>
+              <div class="fg">
+                <label class="fl">Deductible Debts (₹)</label>
+                <div style="display:flex; gap:0.35rem;">
+                  <input type="number" id="zk-debt" class="inp" value="0" oninput="AmanahApp.calcZakat()" />
+                  <button type="button" class="btn btn-outline btn-sm" onclick="AmanahApp.importDebtsZakat()">Import</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="zk-result" style="padding:0.95rem; background:var(--gold-soft); border:1px solid #fcd34d; border-radius:var(--r-md);"></div>
+          </div>
+
+          <!-- Isolated Sacred Ledger -->
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Isolated Sacred Ledger (Zakat &amp; Sadaqah)</div>
+                <div class="card-sub">100% separate from household Khata &amp; personal spending</div>
+              </div>
+              <button class="btn btn-gold btn-sm" onclick="AmanahApp.openSacredModal()">+ Log Zakat / Sadaqah</button>
+            </div>
+
+            <div id="zk-prog-bar" style="margin-bottom:0.95rem;"></div>
+
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Fund</th>
+                    <th>Recipient / Purpose</th>
+                    <th>By</th>
+                    <th style="text-align:right;">Amount (₹)</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="sacred-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS                                                                -->
+  <!-- ===================================================================== -->
+
+  <!-- 1. RECORD / EDIT KHATA TRANSACTION -->
+  <div id="modal-tx" class="modal-bg">
+    <div class="modal-box">
+      <div class="card-head">
+        <div class="card-title" id="tx-m-title">Record Khata Entry</div>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.closeModal('modal-tx')">✕</button>
+      </div>
+      <form onsubmit="AmanahApp.saveTxModal(event)" style="display:flex; flex-direction:column; gap:0.8rem;">
+        <input type="hidden" id="tx-edit-id" />
+        <input type="hidden" id="tx-dir" value="debited" />
+
+        <div class="fg">
+          <label class="fl">Transaction Flow</label>
+          <div class="dc-pills light">
+            <button type="button" class="dc-opt debit-on" id="tx-m-debit" onclick="AmanahApp.setTxModalDir('debited')">− Debited (Money Out)</button>
+            <button type="button" class="dc-opt" id="tx-m-credit" onclick="AmanahApp.setTxModalDir('credited')">+ Credited (Money In)</button>
+          </div>
+        </div>
+
+        <div class="g-2">
+          <div class="fg">
+            <label class="fl">Amount (₹)</label>
+            <input type="number" id="tx-amt" class="inp" step="0.01" min="0.01" required />
+          </div>
+          <div class="fg">
+            <label class="fl">Category</label>
+            <select id="tx-cat" class="inp"></select>
+          </div>
+        </div>
+
+        <div class="g-3">
+          <div class="fg">
+            <label class="fl">Family Member</label>
+            <select id="tx-mem" class="inp"></select>
+          </div>
+          <div class="fg">
+            <label class="fl">Date</label>
+            <input type="date" id="tx-date" class="inp" required />
+          </div>
+          <div class="fg">
+            <label class="fl">Payment Mode</label>
+            <select id="tx-mode" class="inp">
+              <option value="UPI">UPI / GPay</option>
+              <option value="Cash">Cash</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Card">Card</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="fg">
+          <label class="fl">Description / Particulars</label>
+          <input type="text" id="tx-note" class="inp" placeholder="e.g., Weekly vegetables & milk, Salary credited..." required />
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:0.45rem;">
+          <button type="button" class="btn btn-outline" onclick="AmanahApp.closeModal('modal-tx')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. GIVE POCKET MONEY MODAL -->
+  <div id="modal-give-pocket" class="modal-bg">
+    <div class="modal-box">
+      <div class="card-head">
+        <div>
+          <div class="card-title">🎁 Give Pocket Money to Family Member</div>
+          <div class="card-sub">Logs − Debited in Household Khata &amp; + Credited in their separate Pocket Money Khata</div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.closeModal('modal-give-pocket')">✕</button>
+      </div>
+      <form onsubmit="AmanahApp.submitGivePocket(event)" style="display:flex; flex-direction:column; gap:0.8rem;">
+        <div class="g-2">
+          <div class="fg">
+            <label class="fl">Recipient (Wife / Kids)</label>
+            <select id="gp-mem" class="inp" required></select>
+          </div>
+          <div class="fg">
+            <label class="fl">Amount (₹)</label>
+            <input type="number" id="gp-amt" class="inp" min="1" step="0.01" value="10000" required />
+          </div>
+        </div>
+        <div class="g-2">
+          <div class="fg">
+            <label class="fl">Date</label>
+            <input type="date" id="gp-date" class="inp" required />
+          </div>
+          <div class="fg">
+            <label class="fl">Note</label>
+            <input type="text" id="gp-note" class="inp" value="Monthly Personal Pocket Money" required />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.45rem;">
+          <button type="button" class="btn btn-outline" onclick="AmanahApp.closeModal('modal-give-pocket')">Cancel</button>
+          <button type="submit" class="btn btn-emerald">Transfer Pocket Money</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. 1ST-OF-MONTH ROLLOVER & SURPLUS SWEEP MODAL -->
+  <div id="modal-rollover" class="modal-bg">
+    <div class="modal-box">
+      <div class="card-head">
+        <div>
+          <div class="card-title">🗓 Close Month &amp; Start 1st-of-Month Cycle</div>
+          <div class="card-sub">Sweep previous month's leftover into Savings Wallet, record new salary &amp; set new category goals</div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.closeModal('modal-rollover')">✕</button>
+      </div>
+      <form onsubmit="AmanahApp.executeRollover(event)" style="display:flex; flex-direction:column; gap:0.85rem;">
+        <div id="ro-banner" class="notice n-info"></div>
+        <div class="g-2">
+          <div class="fg">
+            <label class="fl">New Cycle Month</label>
+            <input type="month" id="ro-next-month" class="inp" required />
+          </div>
+          <div class="fg">
+            <label class="fl">Leftover Swept to Savings Wallet (₹)</label>
+            <input type="number" id="ro-sweep-amt" class="inp" min="0" step="0.01" style="font-weight:800; color:var(--emerald-mid);" required />
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl">New Month Salary Received / Credited (₹)</label>
+          <input type="number" id="ro-sal-amt" class="inp" min="0" step="0.01" style="font-weight:800;" required oninput="AmanahApp.checkRolloverBalance()" />
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+            <span class="fl">Set Category Goals for New Month (₹)</span>
+            <span id="ro-bal-badge" class="badge b-emerald">Balanced</span>
+          </div>
+          <div class="g-2" id="ro-goals-list"></div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.45rem;">
+          <button type="button" class="btn btn-outline" onclick="AmanahApp.closeModal('modal-rollover')">Cancel</button>
+          <button type="submit" class="btn btn-emerald">✓ Sweep Surplus &amp; Begin New Month</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. HYBRID DEBT PAYMENT SPLIT MODAL -->
+  <div id="modal-pay-debt" class="modal-bg">
+    <div class="modal-box">
+      <div class="card-head">
+        <div class="card-title">Record Debt Payment (Current Month + Savings Split)</div>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.closeModal('modal-pay-debt')">✕</button>
+      </div>
+      <form onsubmit="AmanahApp.submitDebtPayment(event)" style="display:flex; flex-direction:column; gap:0.8rem;">
+        <input type="hidden" id="pd-cred-id" />
+        <input type="hidden" id="pd-turn-id" />
+        <div id="pd-banner" class="notice n-info"></div>
+        <div class="g-2">
+          <div class="fg">
+            <label class="fl">From Current Month Budget (₹)</label>
+            <input type="number" id="pd-m-amt" class="inp" min="0" step="0.01" value="0" oninput="AmanahApp.previewDebtSplit()" />
+          </div>
+          <div class="fg">
+            <label class="fl">From Master Savings Wallet (₹)</label>
+            <input type="number" id="pd-s-amt" class="inp" min="0" step="0.01" value="0" oninput="AmanahApp.previewDebtSplit()" />
+            <span id="pd-avail-lbl" style="font-size:0.71rem; color:var(--emerald-mid); font-weight:700;">Available: ₹0</span>
+          </div>
+        </div>
+        <div id="pd-split-box" style="padding:0.7rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm); font-size:0.82rem;"></div>
+        <div class="g-3">
+          <div class="fg">
+            <label class="fl">Date</label>
+            <input type="date" id="pd-date" class="inp" required />
+          </div>
+          <div class="fg">
+            <label class="fl">Paid By</label>
+            <select id="pd-mem" class="inp"></select>
+          </div>
+          <div class="fg">
+            <label class="fl">Note</label>
+            <input type="text" id="pd-note" class="inp" placeholder="e.g., UPI / Cash" />
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.45rem;">
+          <button type="button" class="btn btn-outline" onclick="AmanahApp.closeModal('modal-pay-debt')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Payment &amp; Reduce Debt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. ADD CREDITOR MODAL -->
+  <div id="modal-creditor" class="modal-bg">
+    <div class="modal-box">
+      <div class="card-head">
+        <div class="card-title">Add Creditor / Debt Owed</div>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.closeModal('modal-creditor')">✕</button>
+      </div>
+      <form onsubmit="AmanahApp.addCreditor(event)" style="display:flex; flex-direction:column; gap:0.8rem;">
+        <div class="fg">
+          <label class="fl">Person or Bank Name</label>
+          <input type="text" id="cr-name" class="inp" placeholder="e.g., Uncle Tariq, Friend Bilal" required />
+        </div>
+        <div class="g-2">
+          <div class="fg">
+            <label class="fl">Total Owed (₹)</label>
+            <input type="number" id="cr-total" class="inp" min="1" step="0.01" required />
+          </div>
+          <div class="fg">
+            <label class="fl">Already Paid (₹)</label>
+            <input type="number" id="cr-paid" class="inp" min="0" step="0.01" value="0" />
+          </div>
+        </div>
+        <div class="g-2">
+          <div class="fg">
+            <label class="fl">Due Day of Month (1–31)</label>
+            <input type="number" id="cr-day" class="inp" min="1" max="31" value="5" />
+          </div>
+          <div class="fg">
+            <label class="fl">Auto-Schedule Monthly Turns</label>
+            <select id="cr-auto" class="inp">
+              <option value="0">Manual scheduling</option>
+              <option value="2">Split across 2 months</option>
+              <option value="3">Split across 3 months</option>
+              <option value="4">Split across 4 months</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.45rem;">
+          <button type="button" class="btn btn-outline" onclick="AmanahApp.closeModal('modal-creditor')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Creditor</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. SCHEDULE DEBT TURN MODAL -->
+  <div id="modal-schedule" class="modal-bg">
+    <div class="modal-box">
+      <div class="card-head">
+        <div class="card-title">Schedule Creditor Payment Turn</div>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.closeModal('modal-schedule')">✕</button>
+      </div>
+      <form onsubmit="AmanahApp.addScheduleTurn(event)" style="display:flex; flex-direction:column; gap:0.8rem;">
+        <div class="fg">
+          <label class="fl">Creditor</label>
+          <select id="sc-cred" class="inp" required></select>
+        </div>
+        <div class="g-3">
+          <div class="fg">
+            <label class="fl">Month</label>
+            <input type="month" id="sc-month" class="inp" required />
+          </div>
+          <div class="fg">
+            <label class="fl">Due Day</label>
+            <input type="number" id="sc-day" class="inp" min="1" max="31" value="7" required />
+          </div>
+          <div class="fg">
+            <label class="fl">Amount (₹)</label>
+            <input type="number" id="sc-amt" class="inp" min="1" step="0.01" required />
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl">Note</label>
+          <input type="text" id="sc-note" class="inp" placeholder="e.g., This month turn" />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.45rem;">
+          <button type="button" class="btn btn-outline" onclick="AmanahApp.closeModal('modal-schedule')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Turn</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. DEPOSIT TO SAVINGS MODAL -->
+  <div id="modal-sav-deposit" class="modal-bg">
+    <div class="modal-box">
+      <div class="card-head">
+        <div class="card-title">Deposit to Master Savings Wallet</div>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.closeModal('modal-sav-deposit')">✕</button>
+      </div>
+      <form onsubmit="AmanahApp.submitSavingsDeposit(event)" style="display:flex; flex-direction:column; gap:0.8rem;">
+        <div class="g-2">
+          <div class="fg">
+            <label class="fl">Amount (₹)</label>
+            <input type="number" id="sd-amt" class="inp" min="1" step="0.01" required />
+          </div>
+          <div class="fg">
+            <label class="fl">Date</label>
+            <input type="date" id="sd-date" class="inp" required />
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl">Note</label>
+          <input type="text" id="sd-note" class="inp" placeholder="e.g., Monthly savings deposit" required />
+        </div>
+        <label style="display:flex; align-items:center; gap:0.45rem; font-size:0.8rem; font-weight:600; cursor:pointer;">
+          <input type="checkbox" id="sd-debit" checked />
+          Also log as − Debited in Household Khata
+        </label>
+        <div style="display:flex; justify-content:flex-end; gap:0.45rem;">
+          <button type="button" class="btn btn-outline" onclick="AmanahApp.closeModal('modal-sav-deposit')">Cancel</button>
+          <button type="submit" class="btn btn-emerald">Deposit Savings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. RECORD ZAKAT / SADAQAH MODAL -->
+  <div id="modal-sacred" class="modal-bg">
+    <div class="modal-box">
+      <div class="card-head">
+        <div class="card-title">Log Zakat or Sadaqah (Isolated Sacred Ledger)</div>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.closeModal('modal-sacred')">✕</button>
+      </div>
+      <form onsubmit="AmanahApp.addSacredEntry(event)" style="display:flex; flex-direction:column; gap:0.8rem;">
+        <div class="g-2">
+          <div class="fg">
+            <label class="fl">Sacred Fund</label>
+            <select id="sac-type" class="inp">
+              <option value="sadaqah">Sadaqah (Distributed Out)</option>
+              <option value="zakat">Zakat (Obligatory 2.5% Paid)</option>
+              <option value="sadaqah_reserve">+ Add to Sadaqah Reserve Jar</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="fl">Amount (₹)</label>
+            <input type="number" id="sac-amt" class="inp" min="1" step="0.01" required />
+          </div>
+        </div>
+        <div class="g-3">
+          <div class="fg">
+            <label class="fl">Date</label>
+            <input type="date" id="sac-date" class="inp" required />
+          </div>
+          <div class="fg">
+            <label class="fl">Given By</label>
+            <select id="sac-mem" class="inp"></select>
+          </div>
+          <div class="fg">
+            <label class="fl">Category</label>
+            <select id="sac-cat" class="inp">
+              <option value="Poor & Needy">Poor &amp; Needy</option>
+              <option value="Deserving Relatives">Deserving Relatives</option>
+              <option value="Masjid / Madrasah">Masjid / Madrasah</option>
+              <option value="Medical / Orphan">Medical / Orphan</option>
+              <option value="Sadaqah Jar">Sadaqah Jar</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl">Beneficiary / Note</label>
+          <input type="text" id="sac-note" class="inp" placeholder="e.g., Friday Sadaqah, Ration support" required />
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:0.45rem;">
+          <button type="button" class="btn btn-outline" onclick="AmanahApp.closeModal('modal-sacred')">Cancel</button>
+          <button type="submit" class="btn btn-gold">Save to Sacred Ledger</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 9. INVITE & SYNC MODAL -->
+  <div id="modal-sync" class="modal-bg">
+    <div class="modal-box">
+      <div class="card-head">
+        <div>
+          <div class="card-title">⇄ Private Family Group &amp; Friend Sharing</div>
+          <div class="card-sub">Share your family group with Wife/Kids OR share a clean isolated app link with friends</div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.closeModal('modal-sync')">✕</button>
+      </div>
+      <div class="notice n-info" style="margin-bottom:0.85rem;">
+        <span>🔒 Active Isolated Group: <strong id="sync-grp-lbl">FAM-AHAD-786</strong> • Zero cross-visibility with other groups.</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.75rem;">
+        <button type="button" class="btn btn-emerald" onclick="AmanahApp.copyFamilySyncLink()">📋 Copy Family Sync Link (For Wife &amp; Kids)</button>
+        <button type="button" class="btn btn-gold" onclick="AmanahApp.copyCleanFriendLink()">🤝 Copy Clean App Link (For Friends to Create Own Group)</button>
+        <button type="button" class="btn btn-outline" onclick="AmanahApp.closeModal('modal-sync'); AmanahApp.openGateway(true);">Switch Google Account or Group ID</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. INSTALL APP MODAL -->
+  <div id="modal-install" class="modal-bg">
+    <div class="modal-box">
+      <div class="card-head">
+        <div>
+          <div class="card-title">📲 Install Amanah App (PWA)</div>
+          <div class="card-sub">Add Amanah to the Home Screen on Husband's, Wife's &amp; Kids' phones</div>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.closeModal('modal-install')">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.7rem; font-size:0.83rem;">
+        <div id="pwa-direct-box" style="display:none; padding:0.8rem; background:var(--emerald-soft); border-radius:var(--r-md);">
+          <button type="button" class="btn btn-emerald" onclick="AmanahApp.triggerNativeInstall()">Install Amanah Now</button>
+        </div>
+        <div style="padding:0.8rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md);">
+          <strong>Android (Chrome / Edge):</strong> Tap the <strong>⋮ Menu</strong> in the top-right corner and select <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.
+        </div>
+        <div style="padding:0.8rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md);">
+          <strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share icon (□↑)</strong> at the bottom and tap <strong>"Add to Home Screen"</strong>.
+        </div>
+        <div style="padding:0.8rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md);">
+          <strong>Desktop (Chrome / Edge):</strong> Click the <strong>Install icon (⊕)</strong> inside the browser address bar.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. ADD FAMILY MEMBER MODAL -->
+  <div id="modal-member" class="modal-bg">
+    <div class="modal-box">
+      <div class="card-head">
+        <div class="card-title">Family Members &amp; Roles</div>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.closeModal('modal-member')">✕</button>
+      </div>
+      <div id="mem-list-box" style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:0.9rem;"></div>
+      <form onsubmit="AmanahApp.addMember(event)" style="display:flex; flex-direction:column; gap:0.7rem; border-top:1px solid var(--border); padding-top:0.85rem;">
+        <div class="g-2">
+          <div class="fg">
+            <label class="fl">Member Name</label>
+            <input type="text" id="nm-name" class="inp" placeholder="e.g., Mother, Zayd" required />
+          </div>
+          <div class="fg">
+            <label class="fl">Role Label</label>
+            <input type="text" id="nm-role" class="inp" placeholder="e.g., Parent, Kid" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">+ Add Family Member</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 12. RESET / DEMO OPTIONS MODAL -->
+  <div id="modal-reset" class="modal-bg">
+    <div class="modal-box">
+      <div class="card-head">
+        <div class="card-title">Data Backup &amp; Reset Options</div>
+        <button class="btn btn-outline btn-sm" onclick="AmanahApp.closeModal('modal-reset')">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:0.6rem;">
+        <button type="button" class="btn btn-primary" onclick="AmanahApp.exportJSON()">⬇ Export Full JSON Backup</button>
+        <button type="button" class="btn btn-outline" onclick="AmanahApp.loadDemoData()">↺ Load Sample Family Starter Data</button>
+        <button type="button" class="btn btn-danger" onclick="AmanahApp.clearToZero()">🗑 Start Fresh (Clear All Entries to ₹0)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PURE VANILLA SYNCHRONOUS APPLICATION CONTROLLER (ZERO CDN DEPENDENCY) -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Safe Storage Wrapper (Automatically falls back to in-memory store if iframe blocks localStorage)
+      var memoryStore = {};
+      var safeStorage = {
+        getItem: function (k) {
+          try { return window.localStorage.getItem(k); } catch (e) { return memoryStore[k] || null; }
+        },
+        setItem: function (k, v) {
+          try { window.localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; }
+        }
+      };
+
+      var SESSION_KEY = 'amanah_v7_session';
+      var GROUP_PREFIX = 'amanah_v7_grp_';
+
+      var CATEGORIES = [
+        { id: 'food', name: 'Groceries & Food', color: '#059669', kw: ['milk', 'fruit', 'veg', 'grocery', 'groceries', 'food', 'sugar', 'tea', 'ginger', 'rice', 'atta', 'oil', 'dinner', 'lunch', 'chicken', 'mutton', 'fish', 'bread', 'egg'] },
+        { id: 'essentials', name: 'Essentials', color: '#0284c7', kw: ['essential', 'soap', 'detergent', 'toiletries', 'household', 'kitchen', 'cleaning'] },
+        { id: 'health', name: 'Health', color: '#e11d48', kw: ['doctor', 'medicine', 'pharmacy', 'hospital', 'clinic', 'checkup', 'tablet', 'syrup', 'lab', 'health'] },
+        { id: 'clothing', name: 'Clothing', color: '#7c3aed', kw: ['cloth', 'clothes', 'shirt', 'pant', 'dress', 'kurta', 'abaya', 'hijab', 'shoe', 'sandal', 'tailor'] },
+        { id: 'kids', name: 'Kids & Baby', color: '#d97706', kw: ['kid', 'kids', 'baby', 'son', 'daughter', 'school', 'fee', 'toy', 'book', 'uniform', 'diaper', 'wipes'] },
+        { id: 'pocket_transfer', name: 'Pocket Money', color: '#0d9488', kw: ['pocket money', 'pocket', 'allowance'] },
+        { id: 'bills', name: 'Utilities & Bills', color: '#0891b2', kw: ['rent', 'electricity', 'power', 'water', 'gas', 'cylinder', 'wifi', 'internet', 'recharge', 'mobile', 'bill', 'petrol', 'fuel'] },
+        { id: 'debt', name: 'Debt Repayment', color: '#dc2626', kw: ['debt', 'loan', 'repay', 'emi', 'installment', 'udhaar', 'creditor'] },
+        { id: 'sacred', name: 'Sadaqah & Zakat Reserve', color: '#b45309', kw: ['sadaqah', 'sadqa', 'zakat', 'charity', 'masjid', 'madrasah', 'poor'] },
+        { id: 'savings', name: 'Target Savings', color: '#064e3b', kw: ['saving', 'savings', 'emergency', 'deposit', 'goal'] },
+        { id: 'income', name: 'Salary & Income', color: '#10b981', kw: ['salary', 'income', 'received', 'credited', 'bonus', 'refund'] }
+      ];
+
+      function fmtINR(val) {
+        var n = Number(val) || 0;
+        var neg = n < 0;
+        var abs = Math.abs(n);
+        var formatted = abs.toLocaleString('en-IN', {
+          minimumFractionDigits: abs % 1 === 0 ? 0 : 2,
+          maximumFractionDigits: 2
+        });
+        return (neg ? '-₹' : '₹') + formatted;
+      }
+
+      function mOffset(offset, baseYm) {
+        var d;
+        if (baseYm && baseYm.indexOf('-') !== -1) {
+          var parts = baseYm.split('-');
+          d = new Date(Number(parts[0]), Number(parts[1]) - 1, 1);
+        } else {
+          d = new Date();
+          d.setDate(1);
+        }
+        d.setMonth(d.getMonth() + offset);
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      }
+
+      function fmtMonth(ym) {
+        if (!ym || ym.indexOf('-') === -1) return ym || '';
+        var p = ym.split('-');
+        var d = new Date(Number(p[0]), Number(p[1]) - 1, 1);
+        return d.toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+      }
+
+      function todayISO() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        var stack = document.getElementById('toast-stack');
+        if (!stack) return;
+        var el = document.createElement('div');
+        el.className = 'toast-msg';
+        el.textContent = msg;
+        stack.appendChild(el);
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3000);
+      }
+
+      // Load or initialize session metadata
+      function loadSession() {
+        try {
+          var raw = safeStorage.getItem(SESSION_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return {
+          hasEnteredOnce: false,
+          groupId: 'FAM-AHAD-786',
+          groupPasscode: '7860',
+          groupName: "Ahad's Family Khata",
+          googleName: 'Ahad',
+          googleEmail: 'ahad.family@gmail.com',
+          googleLinked: true,
+          loggedRoleId: 'ahad'
+        };
+      }
+
+      var session = loadSession();
+
+      function saveSession() {
+        safeStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      }
+
+      function storageKeyForGroup() {
+        var clean = (session.groupId || 'FAM-AHAD-786').toUpperCase().replace(/[^A-Z0-9_-]/g, '_');
+        return GROUP_PREFIX + clean;
+      }
+
+      function buildStarterData() {
+        var m0 = mOffset(0);
+        var m1 = mOffset(1);
+        var prevM = mOffset(-1);
+
+        return {
+          activeTab: 'dashboard',
+          groupId: session.groupId || 'FAM-AHAD-786',
+          groupPasscode: session.groupPasscode || '7860',
+          selectedMonth: m0,
+          activeMemberId: 'ahad',
+          selectedPocketId: 'wife',
+          closedMonths: [prevM],
+          strictGroceryCap: 6500,
+          groceryItems: [
+            { id: 'g1', date: prevM + '-03', item: 'Sugar', qty: 5, unit: 'kg', price: 230, memberId: 'ahad' },
+            { id: 'g2', date: prevM + '-03', item: 'Tea Powder', qty: 500, unit: 'g', price: 260, memberId: 'ahad' },
+            { id: 'g3', date: prevM + '-07', item: 'Ginger', qty: 500, unit: 'g', price: 75, memberId: 'wife' },
+            { id: 'g4', date: prevM + '-11', item: 'Vegetables', qty: 8, unit: 'kg', price: 680, memberId: 'wife' },
+            { id: 'g5', date: prevM + '-15', item: 'Rice & Wheat Atta', qty: 25, unit: 'kg', price: 1450, memberId: 'ahad' },
+            { id: 'g6', date: prevM + '-20', item: 'Milk & Curd', qty: 30, unit: 'L', price: 2100, memberId: 'wife' },
+            { id: 'g7', date: prevM + '-24', item: 'Cooking Oil', qty: 5, unit: 'L', price: 720, memberId: 'ahad' },
+            { id: 'g8', date: m0 + '-02', item: 'Sugar', qty: 5, unit: 'kg', price: 235, memberId: 'ahad' },
+            { id: 'g9', date: m0 + '-02', item: 'Tea Powder', qty: 500, unit: 'g', price: 265, memberId: 'ahad' },
+            { id: 'g10', date: m0 + '-04', item: 'Ginger', qty: 400, unit: 'g', price: 65, memberId: 'wife' },
+            { id: 'g11', date: m0 + '-05', item: 'Vegetables', qty: 6, unit: 'kg', price: 540, memberId: 'wife' },
+            { id: 'g12', date: m0 + '-07', item: 'Milk & Curd', qty: 15, unit: 'L', price: 1050, memberId: 'wife' }
+          ],
+          members: [
+            { id: 'ahad', name: 'Ahad (Husband)', roleLabel: 'Husband', color: '#059669' },
+            { id: 'wife', name: 'Wife', roleLabel: 'Wife', color: '#d97706' },
+            { id: 'kids', name: 'Kids', roleLabel: 'Kid', color: '#2563eb' }
+          ],
+          pocketKhatas: {
+            wife: {
+              personalSavings: 3400,
+              entries: [
+                { id: 'p1', date: m0 + '-02', type: 'received', category: 'Pocket Money Received', amount: 10000, note: 'Monthly Pocket Money from Ahad' },
+                { id: 'p2', date: m0 + '-05', type: 'spent', category: 'Personal Shopping & Apparel', amount: 1850, note: 'Cotton Kurti & Dupatta' },
+                { id: 'p3', date: m0 + '-08', type: 'spent', category: 'Skincare & Wellness', amount: 950, note: 'Skincare & pharmacy essentials' }
+              ]
+            },
+            kids: {
+              personalSavings: 1100,
+              entries: [
+                { id: 'p4', date: m0 + '-02', type: 'received', category: 'Pocket Money Received', amount: 2500, note: 'Monthly Kids Pocket Money' },
+                { id: 'p5', date: m0 + '-06', type: 'spent', category: 'Kids Toys, Books & Stationery', amount: 650, note: 'Storybooks & stationery' }
+              ]
+            }
+          },
+          salaryPlan: {
+            monthlySalary: 90000,
+            allocations: {
+              food: 15000,
+              essentials: 5500,
+              health: 4000,
+              clothing: 3500,
+              kids: 5000,
+              pocket_transfer: 12500,
+              bills: 15500,
+              debt: 15000,
+              sacred: 4000,
+              savings: 10000
+            }
+          },
+          savingsWallet: {
+            balance: 48500,
+            annualGoal: 240000,
+            lifetimeSaved: 112500,
+            ledger: [
+              { id: 'sw1', date: m0 + '-01', type: 'sweep', amount: 16500, note: 'Month-End Surplus Sweep (' + fmtMonth(prevM) + ')' },
+              { id: 'sw2', date: prevM + '-18', type: 'debt_use', amount: -5000, note: 'Paid toward Uncle Tariq Loan from Savings Wallet' }
+            ]
+          },
+          transactions: [
+            { id: 't1', date: m0 + '-01', memberId: 'ahad', email: 'ahad.family@gmail.com', direction: 'credited', category: 'income', amount: 90000, mode: 'Bank Transfer', note: 'Monthly Salary Credited' },
+            { id: 't2', date: m0 + '-02', memberId: 'ahad', email: 'ahad.family@gmail.com', direction: 'debited', category: 'bills', amount: 12000, mode: 'UPI', note: 'House Rent & Maintenance' },
+            { id: 't3', date: m0 + '-02', memberId: 'ahad', email: 'ahad.family@gmail.com', direction: 'debited', category: 'pocket_transfer', amount: 10000, mode: 'UPI', note: 'Pocket Money Given to Wife' },
+            { id: 't4', date: m0 + '-02', memberId: 'ahad', email: 'ahad.family@gmail.com', direction: 'debited', category: 'pocket_transfer', amount: 2500, mode: 'Cash', note: 'Pocket Money Given to Kids' },
+            { id: 't5', date: m0 + '-05', memberId: 'ahad', email: 'ahad.family@gmail.com', direction: 'debited', category: 'debt', amount: 5000, mode: 'Bank Transfer', note: 'Debt Payment to Uncle Tariq' },
+            { id: 't6', date: m0 + '-06', memberId: 'wife', email: 'wife.family@gmail.com', direction: 'debited', category: 'health', amount: 700, mode: 'Cash', note: 'Doctor consultation & medicines' }
+          ],
+          creditors: [
+            {
+              id: 'c1', name: 'Uncle Tariq', total: 30000, paid: 10000, dueDay: 5,
+              history: [
+                { date: m0 + '-05', amount: 5000, fromMonth: 5000, fromSavings: 0, note: 'Monthly installment' },
+                { date: prevM + '-18', amount: 5000, fromMonth: 0, fromSavings: 5000, note: 'Savings Wallet split' }
+              ]
+            },
+            {
+              id: 'c2', name: 'Friend Bilal', total: 18000, paid: 0, dueDay: 10,
+              history: []
+            }
+          ],
+          rotations: [
+            { id: 'r1', creditorId: 'c1', month: m0, dueDay: 5, amount: 5000, paidAmount: 5000, status: 'paid', note: 'Cleared on 5th' },
+            { id: 'r2', creditorId: 'c2', month: m1, dueDay: 10, amount: 9000, paidAmount: 0, status: 'pending', note: 'Next month turn: Friend Bilal' }
+          ],
+          sacred: {
+            annualZakatDue: 14500,
+            sadaqahBoxBalance: 2750,
+            entries: [
+              { id: 's1', date: m0 + '-02', type: 'zakat', amount: 5000, category: 'Poor & Needy', memberId: 'ahad', note: 'Monthly ration & cash support' },
+              { id: 's2', date: m0 + '-06', type: 'sadaqah', amount: 250, category: 'Masjid / Madrasah', memberId: 'wife', note: 'Friday Sadaqah box' }
+            ]
+          }
+        };
+      }
+
+      function loadGroupState() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          if (params.get('newgroup') === '1') {
+            window.history.replaceState({}, document.title, window.location.pathname);
+            session.hasEnteredOnce = false;
+            saveSession();
+            return buildStarterData();
+          }
+          var syncData = params.get('sync');
+          if (syncData) {
+            var json = decodeURIComponent(escape(atob(syncData)));
+            var parsedSync = JSON.parse(json);
+            if (parsedSync && parsedSync.groupId) {
+              session.groupId = parsedSync.groupId;
+              session.groupPasscode = parsedSync.groupPasscode || '7860';
+              saveSession();
+              safeStorage.setItem(storageKeyForGroup(), JSON.stringify(parsedSync));
+            }
+            window.history.replaceState({}, document.title, window.location.pathname);
+            return parsedSync;
+          }
+          var raw = safeStorage.getItem(storageKeyForGroup());
+          if (raw) {
+            var obj = JSON.parse(raw);
+            if (obj && Array.isArray(obj.members)) return obj;
+          }
+        } catch (e) {}
+        return buildStarterData();
+      }
+
+      var state = loadGroupState();
+      var bc = null;
+
+      try {
+        if ('BroadcastChannel' in window) {
+          bc = new BroadcastChannel('amanah_v7_sync');
+          bc.onmessage = function (ev) {
+            if (ev.data && ev.data.groupId === session.groupId && ev.data.state) {
+              var keepTab = state.activeTab;
+              var keepMem = state.activeMemberId;
+              state = ev.data.state;
+              state.activeTab = keepTab;
+              state.activeMemberId = keepMem;
+              safeStorage.setItem(storageKeyForGroup(), JSON.stringify(state));
+              renderAll();
+              showToast('Live update synced from Family Group!');
+            }
+          };
+        }
+      } catch (e) {}
+
+      function saveState() {
+        state.groupId = session.groupId;
+        state.groupPasscode = session.groupPasscode;
+        safeStorage.setItem(storageKeyForGroup(), JSON.stringify(state));
+        if (bc) {
+          try { bc.postMessage({ groupId: session.groupId, state: state }); } catch (e) {}
+        }
+      }
+
+      function getMember(id) {
+        for (var i = 0; i < state.members.length; i++) {
+          if (state.members[i].id === id) return state.members[i];
+        }
+        return state.members[0] || { id: 'ahad', name: 'Ahad', roleLabel: 'Husband', color: '#059669' };
+      }
+
+      function getCategory(id) {
+        for (var i = 0; i < CATEGORIES.length; i++) {
+          if (CATEGORIES[i].id === id) return CATEGORIES[i];
+        }
+        return CATEGORIES[0];
+      }
+
+      // Gateway & Google Auth logic
+      var gwMode = 'join';
+      var gwSelectedRole = session.loggedRoleId || 'ahad';
+
+      function openGateway(canClose) {
+        document.getElementById('gw-close-btn').style.display = canClose ? 'inline-flex' : 'none';
+        document.getElementById('gw-gname').value = session.googleName || '';
+        document.getElementById('gw-gmail').value = session.googleEmail || '';
+        document.getElementById('gw-grp-id').value = session.groupId || 'FAM-AHAD-786';
+        document.getElementById('gw-grp-pass').value = session.groupPasscode || '7860';
+        gwSelectedRole = state.activeMemberId || 'ahad';
+        renderGatewayStatus();
+        renderGatewayRoles();
+        document.getElementById('auth-gateway').classList.add('open');
+      }
+
+      function closeGateway() {
+        document.getElementById('auth-gateway').classList.remove('open');
+      }
+
+      function renderGatewayStatus() {
+        var st = document.getElementById('gw-google-status');
+        if (session.googleLinked && session.googleEmail) {
+          st.style.display = 'flex';
+          st.innerHTML = '<span>✓ Google Linked: <strong>' + esc(session.googleName) + '</strong> (' + esc(session.googleEmail) + ')</span><span class="badge b-emerald">Active</span>';
+        } else {
+          st.style.display = 'none';
+        }
+      }
+
+      function saveGoogleProfile() {
+        var nm = document.getElementById('gw-gname').value.trim() || 'Ahad';
+        var em = document.getElementById('gw-gmail').value.trim() || 'ahad.family@gmail.com';
+        session.googleName = nm;
+        session.googleEmail = em;
+        session.googleLinked = true;
+        saveSession();
+        renderGatewayStatus();
+        showToast('Google Account linked: ' + em);
+      }
+
+      function setGwMode(mode) {
+        gwMode = mode;
+        document.getElementById('gw-tab-join').className = mode === 'join' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+        document.getElementById('gw-tab-create').className = mode === 'create' ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
+        document.getElementById('gw-join-box').style.display = mode === 'join' ? 'grid' : 'none';
+        document.getElementById('gw-create-box').style.display = mode === 'create' ? 'flex' : 'none';
+      }
+
+      function renderGatewayRoles() {
+        var grid = document.getElementById('gw-role-grid');
+        var icons = { ahad: '👨🏽‍💼', wife: '🧕🏽', kids: '🧒🏽' };
+        grid.innerHTML = state.members.map(function (m) {
+          var sel = m.id === gwSelectedRole ? 'selected' : '';
+          return '<div class="role-card ' + sel + '" onclick="AmanahApp.pickGwRole(\'' + m.id + '\')">' +
+            '<div style="font-size:1.4rem;">' + (icons[m.id] || '👤') + '</div>' +
+            '<div style="font-weight:800; font-size:0.84rem; margin-top:2px;">' + esc(m.roleLabel || m.name) + '</div>' +
+            '<div style="font-size:0.71rem; color:var(--ink-sub);">' + esc(m.name) + '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function pickGwRole(id) {
+        gwSelectedRole = id;
+        renderGatewayRoles();
+      }
+
+      function submitGateway() {
+        var gName = document.getElementById('gw-gname').value.trim();
+        var gMail = document.getElementById('gw-gmail').value.trim();
+        if (gName) session.googleName = gName;
+        if (gMail) session.googleEmail = gMail;
+        session.googleLinked = true;
+
+        if (gwMode === 'create') {
+          var newGrpTitle = document.getElementById('gw-new-gname').value.trim();
+          var newGrpPass = document.getElementById('gw-new-gpass').value.trim() || '1234';
+          if (!newGrpTitle) {
+            showToast('Enter a name for your new Private Family Group');
+            return;
+          }
+          var slug = newGrpTitle.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6) || 'FAMILY';
+          var newId = 'FAM-' + slug + '-' + Math.floor(100 + Math.random() * 900);
+          session.groupId = newId;
+          session.groupPasscode = newGrpPass;
+          session.groupName = newGrpTitle;
+          session.hasEnteredOnce = true;
+          session.loggedRoleId = gwSelectedRole;
+          saveSession();
+
+          var fresh = buildStarterData();
+          fresh.groupId = newId;
+          fresh.groupPasscode = newGrpPass;
+          fresh.transactions = [];
+          fresh.groceryItems = [];
+          fresh.creditors = [];
+          fresh.rotations = [];
+          fresh.savingsWallet = { balance: 0, annualGoal: 120000, lifetimeSaved: 0, ledger: [] };
+          fresh.pocketKhatas = { wife: { personalSavings: 0, entries: [] }, kids: { personalSavings: 0, entries: [] } };
+          fresh.sacred = { annualZakatDue: 0, sadaqahBoxBalance: 0, entries: [] };
+          fresh.activeMemberId = gwSelectedRole;
+          state = fresh;
+          saveState();
+          closeGateway();
+          renderAll();
+          showToast('Created private group ' + newId + ' with clean ₹0 ledger!');
+          return;
+        }
+
+        var grpId = (document.getElementById('gw-grp-id').value.trim() || 'FAM-AHAD-786').toUpperCase();
+        var grpPass = document.getElementById('gw-grp-pass').value.trim() || '7860';
+        session.groupId = grpId;
+        session.groupPasscode = grpPass;
+        session.hasEnteredOnce = true;
+        session.loggedRoleId = gwSelectedRole;
+        saveSession();
+
+        var existingRaw = safeStorage.getItem(storageKeyForGroup());
+        if (existingRaw) {
+          var parsed = JSON.parse(existingRaw);
+          if (parsed.groupPasscode && grpPass && parsed.groupPasscode !== grpPass) {
+            showToast('Incorrect Passcode for group ' + grpId);
+            return;
+          }
+          state = parsed;
+        } else if (grpId === 'FAM-AHAD-786') {
+          state = buildStarterData();
+        } else {
+          state = buildStarterData();
+          state.groupId = grpId;
+          state.groupPasscode = grpPass;
+          state.transactions = [];
+          state.groceryItems = [];
+          state.creditors = [];
+          state.rotations = [];
+        }
+
+        state.activeMemberId = gwSelectedRole;
+        saveState();
+        closeGateway();
+        renderAll();
+        var mem = getMember(gwSelectedRole);
+        showToast('Logged in as ' + (mem.roleLabel || mem.name) + ' • Group ' + grpId);
+      }
+
+      // Smart AI Penny Logger
+      var smartDirection = 'debited';
+
+      function setSmartDir(dir) {
+        smartDirection = dir;
+        document.getElementById('ai-btn-debit').className = dir === 'debited' ? 'dc-opt debit-on' : 'dc-opt';
+        document.getElementById('ai-btn-credit').className = dir === 'credited' ? 'dc-opt credit-on' : 'dc-opt';
+        previewSmart(false);
+      }
+
+      function parseSmart(raw, autoDir) {
+        var text = (raw || '').trim();
+        if (!text) return null;
+        var mAmt = text.match(/(\d+(?:,\d+)*(?:\.\d+)?)/);
+        var amount = mAmt ? parseFloat(mAmt[1].replace(/,/g, '')) : 0;
+        var lower = text.toLowerCase();
+
+        var dir = smartDirection;
+        if (autoDir) {
+          if (/\b(credited|credit|salary|income|received|bonus|refund)\b/.test(lower)) dir = 'credited';
+          else if (/\b(debited|debit|paid|spent|bought|rent|bill)\b/.test(lower)) dir = 'debited';
+        }
+
+        var cat = dir === 'credited' ? 'income' : 'food';
+        var isSacred = false;
+        var matchedCred = null;
+
+        for (var i = 0; i < state.creditors.length; i++) {
+          var c = state.creditors[i];
+          var first = c.name.split(' ')[0].toLowerCase();
+          if (lower.indexOf(c.name.toLowerCase()) !== -1 || (first.length > 2 && lower.indexOf(first) !== -1)) {
+            matchedCred = c;
+            break;
+          }
+        }
+
+        if (/\b(zakat|sadaqah|sadqa|charity|masjid)\b/.test(lower)) {
+          isSacred = true;
+          cat = 'sacred';
+        } else if (dir === 'credited') {
+          cat = 'income';
+        } else if (matchedCred || /\b(debt|loan|emi|repay|udhaar)\b/.test(lower)) {
+          cat = 'debt';
+        } else {
+          for (var j = 0; j < CATEGORIES.length; j++) {
+            var item = CATEGORIES[j];
+            if (item.id === 'income' || item.id === 'sacred' || item.id === 'debt') continue;
+            var hit = item.kw.some(function (k) { return lower.indexOf(k) !== -1; });
+            if (hit) { cat = item.id; break; }
+          }
+        }
+
+        var memId = state.activeMemberId;
+        for (var k = 0; k < state.members.length; k++) {
+          var mb = state.members[k];
+          var fWord = mb.name.split(' ')[0].toLowerCase();
+          if (lower.indexOf(mb.name.toLowerCase()) !== -1 || (fWord.length > 2 && lower.indexOf(fWord) !== -1)) {
+            memId = mb.id;
+            break;
+          }
+        }
+
+        var note = text
+          .replace(/₹/g, '')
+          .replace(mAmt ? mAmt[0] : '', '')
+          .replace(/\b(debited|credited|paid|spent|for|received|to|rs|inr)\b/gi, '')
+          .replace(/\s+/g, ' ')
+          .trim() || text;
+        note = note.charAt(0).toUpperCase() + note.slice(1);
+
+        return { amount: amount, dir: dir, cat: cat, isSacred: isSacred, memId: memId, note: note, matchedCred: matchedCred };
+      }
+
+      function previewSmart(autoDir) {
+        var inp = document.getElementById('ai-text');
+        var bar = document.getElementById('ai-preview-bar');
+        var parsed = parseSmart(inp.value, autoDir);
+        if (!parsed || !inp.value.trim()) {
+          bar.style.display = 'none';
+          return;
+        }
+        if (autoDir && parsed.dir !== smartDirection) {
+          smartDirection = parsed.dir;
+          document.getElementById('ai-btn-debit').className = smartDirection === 'debited' ? 'dc-opt debit-on' : 'dc-opt';
+          document.getElementById('ai-btn-credit').className = smartDirection === 'credited' ? 'dc-opt credit-on' : 'dc-opt';
+        }
+        var mem = getMember(parsed.memId);
+        var cat = getCategory(parsed.cat);
+        var flowLbl = parsed.isSacred ? 'Sacred Ledger' : (parsed.dir === 'credited' ? '+ Credited' : '− Debited');
+        bar.style.display = 'flex';
+        bar.innerHTML = '<div><strong style="color:#fde68a;">Detected:</strong> ' +
+          (parsed.amount > 0 ? fmtINR(parsed.amount) : '<em>Enter amount</em>') +
+          ' • <strong>' + flowLbl + '</strong> • ' + esc(cat.name) +
+          ' • By <strong>' + esc(mem.name) + '</strong>' +
+          (parsed.matchedCred ? ' • <span style="color:#6ee7b7;">Reduces ' + esc(parsed.matchedCred.name) + '</span>' : '') +
+          '</div><span>Press Enter to save</span>';
+      }
+
+      function commitSmart() {
+        var inp = document.getElementById('ai-text');
+        var parsed = parseSmart(inp.value, false);
+        if (!parsed || parsed.amount <= 0) {
+          showToast('Include a valid rupee amount (e.g., "480 milk and fruits")');
+          return;
+        }
+        var dt = todayISO();
+        if (parsed.isSacred) {
+          var isZak = inp.value.toLowerCase().indexOf('zakat') !== -1;
+          state.sacred.entries.unshift({
+            id: 's_' + Date.now(), date: dt, type: isZak ? 'zakat' : 'sadaqah',
+            amount: parsed.amount, category: 'Poor & Needy', memberId: parsed.memId, note: parsed.note
+          });
+          if (!isZak) state.sacred.sadaqahBoxBalance = Math.max(0, (Number(state.sacred.sadaqahBoxBalance) || 0) - parsed.amount);
+          showToast('Logged ' + fmtINR(parsed.amount) + ' to Isolated Sacred Ledger');
+        } else {
+          state.transactions.unshift({
+            id: 't_' + Date.now(), date: dt, memberId: parsed.memId, email: session.googleEmail || '',
+            direction: parsed.dir, category: parsed.cat, amount: parsed.amount, mode: 'UPI', note: parsed.note
+          });
+          if (parsed.cat === 'food' && parsed.dir === 'debited') {
+            state.groceryItems.unshift({
+              id: 'g_' + Date.now(), date: dt, item: parsed.note, qty: 1, unit: 'pack', price: parsed.amount, memberId: parsed.memId
+            });
+          }
+          if (parsed.matchedCred && parsed.dir === 'debited') {
+            parsed.matchedCred.paid = Math.min(parsed.matchedCred.total, (Number(parsed.matchedCred.paid) || 0) + parsed.amount);
+            parsed.matchedCred.history = parsed.matchedCred.history || [];
+            parsed.matchedCred.history.unshift({ date: dt, amount: parsed.amount, fromMonth: parsed.amount, fromSavings: 0, note: parsed.note });
+            showToast('Debited ' + fmtINR(parsed.amount) + ' & reduced ' + parsed.matchedCred.name + ' debt!');
+          } else {
+            showToast((parsed.dir === 'credited' ? 'Credited +' : 'Debited −') + fmtINR(parsed.amount) + ' (' + getCategory(parsed.cat).name + ')');
+          }
+        }
+        inp.value = '';
+        document.getElementById('ai-preview-bar').style.display = 'none';
+        saveState();
+        renderAll();
+      }
+
+      function editSmartModal() {
+        var parsed = parseSmart(document.getElementById('ai-text').value, false);
+        openTxModal(null, parsed);
+      }
+
+      // Navigation & Metrics
+      function switchTab(tab) {
+        state.activeTab = tab;
+        saveState();
+        var btns = document.querySelectorAll('.nav-btn, .mob-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle('active', btns[i].getAttribute('data-tab') === tab);
+        }
+        var panels = document.querySelectorAll('.panel');
+        for (var j = 0; j < panels.length; j++) {
+          panels[j].classList.toggle('active', panels[j].id === 'panel-' + tab);
+        }
+        renderAll();
+      }
+
+      function setMonth(ym) {
+        state.selectedMonth = ym;
+        saveState();
+        renderAll();
+      }
+
+      function selectMember(id) {
+        state.activeMemberId = id;
+        saveState();
+        renderAll();
+        previewSmart(false);
+      }
+
+      function monthSummary(ym) {
+        var credited = 0, debited = 0, debtPaid = 0, byCat = {};
+        var list = state.transactions.filter(function (t) { return (t.date || '').indexOf(ym) === 0; });
+        list.forEach(function (t) {
+          var amt = Number(t.amount) || 0;
+          if (t.direction === 'credited') {
+            credited += amt;
+          } else {
+            debited += amt;
+            if (t.category === 'debt') debtPaid += amt;
+            byCat[t.category] = (byCat[t.category] || 0) + amt;
+          }
+        });
+        return { credited: credited, debited: debited, debtPaid: debtPaid, leftover: credited - debited, byCat: byCat, list: list };
+      }
+
+      // Renderers
+      function renderHeaderAndSidebar() {
+        var mem = getMember(state.activeMemberId);
+        var roleTitle = mem.roleLabel || mem.name;
+        var grp = session.groupId || 'FAM-AHAD-786';
+
+        document.getElementById('sb-role-lbl').textContent = roleTitle + ' (' + mem.name.split(' ')[0] + ')';
+        document.getElementById('sb-email-lbl').textContent = session.googleEmail || 'ahad.family@gmail.com';
+        document.getElementById('sb-grp-lbl').textContent = 'Group: ' + grp;
+        document.getElementById('top-role-badge').textContent = roleTitle + ' • ' + grp;
+        document.getElementById('ai-logger-who').textContent = 'Logging as: ' + mem.name;
+
+        var pills = document.getElementById('top-member-pills');
+        pills.innerHTML = state.members.map(function (m) {
+          var act = m.id === state.activeMemberId ? 'active' : '';
+          return '<button type="button" class="m-pill ' + act + '" onclick="AmanahApp.selectMember(\'' + m.id + '\')">' +
+            '<span class="dot" style="background:' + m.color + ';"></span>' + esc(m.name) + '</button>';
+        }).join('') + '<button type="button" class="m-pill" onclick="AmanahApp.openMemberModal()">+ Member</button>';
+
+        var sel = document.getElementById('global-month');
+        var months = [mOffset(-1), mOffset(0), mOffset(1), state.selectedMonth];
+        state.transactions.forEach(function (t) { if (t.date) months.push(t.date.slice(0, 7)); });
+        var unique = [];
+        months.forEach(function (m) { if (m && unique.indexOf(m) === -1) unique.push(m); });
+        unique.sort();
+        sel.innerHTML = unique.map(function (m) {
+          return '<option value="' + m + '"' + (m === state.selectedMonth ? ' selected' : '') + '>' + fmtMonth(m) + '</option>';
+        }).join('');
+      }
+
+      function renderDashboard() {
+        var ym = state.selectedMonth;
+        var sum = monthSummary(ym);
+        var walletBal = Number(state.savingsWallet.balance) || 0;
+        var debtLeft = state.creditors.reduce(function (acc, c) { return acc + Math.max(0, (Number(c.total) || 0) - (Number(c.paid) || 0)); }, 0);
+        var zakPaid = state.sacred.entries.filter(function (e) { return e.type === 'zakat'; }).reduce(function (a, e) { return a + (Number(e.amount) || 0); }, 0);
+        var zakRem = Math.max(0, (Number(state.sacred.annualZakatDue) || 0) - zakPaid);
+
+        // Alerts
+        var alerts = [];
+        if (sum.leftover > 0 && state.closedMonths.indexOf(ym) === -1) {
+          alerts.push('<div class="notice n-info"><span>🗓 <strong>' + fmtMonth(ym) + '</strong> has <strong>' + fmtINR(sum.leftover) + '</strong> unspent leftover ready to sweep into your Savings Wallet.</span><button class="btn btn-sm btn-emerald" onclick="AmanahApp.openRolloverModal()">Close Month &amp; Sweep →</button></div>');
+        }
+        var grStats = calcGroceryStats();
+        if (state.strictGroceryCap > 0 && grStats.thisMonth > state.strictGroceryCap) {
+          alerts.push('<div class="notice n-danger"><span>⚠ <strong>Groceries &amp; Pantry</strong> exceeded strict cap (' + fmtINR(grStats.thisMonth) + ' of ' + fmtINR(state.strictGroceryCap) + ')</span><button class="btn btn-sm btn-outline" onclick="AmanahApp.switchTab(\'groceries\')">Check Pantry</button></div>');
+        }
+        document.getElementById('dash-alerts').innerHTML = alerts.join('');
+
+        // KPIs
+        document.getElementById('dash-kpis').innerHTML =
+          '<div class="kpi"><div class="kpi-lbl">Cycle Cashflow (' + fmtMonth(ym) + ')</div>' +
+          '<div class="kpi-val" style="color:' + (sum.leftover >= 0 ? 'var(--emerald-bright)' : 'var(--red)') + ';">' + fmtINR(sum.leftover) + '</div>' +
+          '<div class="kpi-sub"><strong style="color:var(--emerald-bright);">+' + fmtINR(sum.credited) + '</strong> Credited • <strong style="color:var(--red);">−' + fmtINR(sum.debited) + '</strong> Debited</div></div>' +
+
+          '<div class="kpi emerald"><div class="kpi-lbl" style="color:var(--emerald-dark);">Master Savings Wallet</div>' +
+          '<div class="kpi-val" style="color:var(--emerald-dark);">' + fmtINR(walletBal) + '</div>' +
+          '<div class="kpi-sub">Lifetime Saved: <strong>' + fmtINR(state.savingsWallet.lifetimeSaved) + '</strong></div></div>' +
+
+          '<div class="kpi"><div class="kpi-lbl">Remaining Debt Balance</div>' +
+          '<div class="kpi-val" style="color:var(--red);">' + fmtINR(debtLeft) + '</div>' +
+          '<div class="kpi-sub">Paid ' + fmtINR(sum.debtPaid) + ' in ' + fmtMonth(ym) + '</div></div>' +
+
+          '<div class="kpi gold"><div class="kpi-lbl" style="color:var(--gold-dark);">Sacred Zakat &amp; Sadaqah</div>' +
+          '<div class="kpi-val" style="color:var(--gold-dark);">' + fmtINR(zakRem) + ' <span style="font-size:0.8rem; font-weight:600;">Zakat Due</span></div>' +
+          '<div class="kpi-sub">Sadaqah Jar: <strong>' + fmtINR(state.sacred.sadaqahBoxBalance) + '</strong></div></div>';
+
+        // Category Bars
+        document.getElementById('dash-cat-month').textContent = fmtMonth(ym);
+        var catHtml = '';
+        var entries = Object.keys(sum.byCat).filter(function (k) { return sum.byCat[k] > 0; }).sort(function (a, b) { return sum.byCat[b] - sum.byCat[a]; });
+        if (entries.length === 0) {
+          catHtml = '<div style="color:var(--ink-muted); font-size:0.83rem;">No debited entries recorded for ' + fmtMonth(ym) + ' yet.</div>';
+        } else {
+          entries.forEach(function (cid) {
+            var cat = getCategory(cid);
+            var val = sum.byCat[cid];
+            var pct = sum.debited > 0 ? Math.round((val / sum.debited) * 100) : 0;
+            catHtml += '<div class="cat-bar-row"><div class="cat-bar-head"><span style="font-weight:700;">' + esc(cat.name) + '</span><span><strong>' + fmtINR(val) + '</strong> (' + pct + '%)</span></div>' +
+              '<div class="bar-bg"><div class="bar-fg" style="width:' + pct + '%; background:' + cat.color + ';"></div></div></div>';
+          });
+        }
+        document.getElementById('dash-cat-bars').innerHTML = catHtml;
+
+        // Cashflow Bars
+        var living = Math.max(0, sum.debited - sum.debtPaid);
+        var maxF = Math.max(1000, sum.credited, living, sum.debtPaid, Math.max(0, sum.leftover));
+        var flowItems = [
+          { lbl: 'Credited (Income)', val: sum.credited, col: '#059669' },
+          { lbl: 'Living Expenses', val: living, col: '#d97706' },
+          { lbl: 'Debt Repayments', val: sum.debtPaid, col: '#dc2626' },
+          { lbl: 'Unspent Leftover', val: Math.max(0, sum.leftover), col: '#064e3b' }
+        ];
+        document.getElementById('dash-flow-bars').innerHTML = flowItems.map(function (it) {
+          var p = Math.round((it.val / maxF) * 100);
+          return '<div class="cat-bar-row"><div class="cat-bar-head"><span style="font-weight:700;">' + it.lbl + '</span><strong>' + fmtINR(it.val) + '</strong></div>' +
+            '<div class="bar-bg"><div class="bar-fg" style="width:' + p + '%; background:' + it.col + ';"></div></div></div>';
+        }).join('');
+
+        // Pocket Money List
+        var pkTargets = state.members.filter(function (m) { return m.id !== 'ahad'; });
+        if (pkTargets.length === 0) pkTargets = state.members;
+        document.getElementById('dash-pocket-list').innerHTML = pkTargets.map(function (m) {
+          var st = getPocketStats(m.id);
+          var pct = st.received > 0 ? Math.min(100, Math.round((st.spent / st.received) * 100)) : 0;
+          return '<div style="padding:0.7rem; background:var(--ivory-bg); border:1px solid var(--border); border-radius:var(--r-sm); cursor:pointer;" onclick="AmanahApp.openPocketFor(\'' + m.id + '\')">' +
+            '<div style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:0.3rem; flex-wrap:wrap; gap:0.3rem;">' +
+            '<strong>' + esc(m.name) + '\'s Pocket Khata</strong>' +
+            '<span>Rec: <strong>' + fmtINR(st.received) + '</strong> • Spent: <strong style="color:var(--red);">' + fmtINR(st.spent) + '</strong> • Saved: <strong style="color:var(--emerald-dark);">' + fmtINR(st.personalSavings) + '</strong></span></div>' +
+            '<div class="bar-bg"><div class="bar-fg" style="width:' + pct + '%; background:' + m.color + ';"></div></div></div>';
+        }).join('');
+
+        // Recent Entries
+        var rec = state.transactions.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); }).slice(0, 6);
+        document.getElementById('dash-recent-list').innerHTML = rec.length === 0
+          ? '<div style="color:var(--ink-muted); font-size:0.83rem;">No entries logged yet.</div>'
+          : rec.map(function (t) {
+              var mem = getMember(t.memberId);
+              var cat = getCategory(t.category);
+              var isCr = t.direction === 'credited';
+              return '<div style="display:flex; justify-content:space-between; align-items:center; padding:0.55rem 0.7rem; background:var(--ivory-bg); border:1px solid var(--border); border-radius:var(--r-sm);">' +
+                '<div><div style="font-size:0.83rem; font-weight:700;">' + esc(t.note) + '</div>' +
+                '<div style="font-size:0.71rem; color:var(--ink-muted);">' + esc(t.date) + ' • ' + esc(mem.name) + ' • ' + esc(cat.name) + '</div></div>' +
+                '<div style="font-weight:800; font-size:0.88rem; color:' + (isCr ? 'var(--emerald-bright)' : 'var(--red)') + ';">' + (isCr ? '+' : '−') + fmtINR(t.amount) + '</div></div>';
+            }).join('');
+      }
+
+      // Khata Ledger
+      function renderLedger() {
+        var fMem = document.getElementById('flt-mem');
+        var fCat = document.getElementById('flt-cat');
+        var prevM = fMem.value || 'ALL';
+        fMem.innerHTML = '<option value="ALL">All Family Members</option>' + state.members.map(function (m) {
+          return '<option value="' + m.id + '">' + esc(m.name) + '</option>';
+        }).join('');
+        fMem.value = prevM;
+
+        if (fCat.options.length <= 1) {
+          fCat.innerHTML = '<option value="ALL">All Categories</option>' + CATEGORIES.filter(function (c) { return c.id !== 'sacred'; }).map(function (c) {
+            return '<option value="' + c.id + '">' + esc(c.name) + '</option>';
+          }).join('');
+        }
+
+        var q = (document.getElementById('flt-q').value || '').toLowerCase();
+        var mVal = fMem.value;
+        var cVal = fCat.value;
+        var dVal = document.getElementById('flt-dir').value;
+
+        var rows = state.transactions.filter(function (t) {
+          if (mVal !== 'ALL' && t.memberId !== mVal) return false;
+          if (cVal !== 'ALL' && t.category !== cVal) return false;
+          if (dVal !== 'ALL' && t.direction !== dVal) return false;
+          if (q && (t.note || '').toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        }).sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+
+        var tbody = document.getElementById('ledger-tbody');
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:1.6rem; color:var(--ink-muted);">No matching Khata entries found.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows.map(function (t) {
+          var mem = getMember(t.memberId);
+          var cat = getCategory(t.category);
+          var isCr = t.direction === 'credited';
+          return '<tr>' +
+            '<td style="white-space:nowrap; font-weight:600;">' + esc(t.date) + '</td>' +
+            '<td><span class="badge ' + (isCr ? 'b-emerald' : 'b-red') + '">' + (isCr ? '+ Credited' : '− Debited') + '</span></td>' +
+            '<td><span class="badge b-warm">' + esc(mem.name) + '</span>' + (t.email ? '<div style="font-size:0.68rem; color:var(--ink-muted);">' + esc(t.email) + '</div>' : '') + '</td>' +
+            '<td><strong>' + esc(t.note) + '</strong><div style="font-size:0.71rem; color:var(--ink-muted);">' + esc(t.mode || 'UPI') + '</div></td>' +
+            '<td><span class="badge b-warm">' + esc(cat.name) + '</span></td>' +
+            '<td style="text-align:right; font-weight:800; color:' + (isCr ? 'var(--emerald-bright)' : 'var(--red)') + ';">' + (isCr ? '+' : '−') + fmtINR(t.amount) + '</td>' +
+            '<td style="text-align:right; white-space:nowrap;">' +
+              '<button class="btn btn-outline btn-sm" onclick="AmanahApp.openTxModal(\'' + t.id + '\')">Edit</button> ' +
+              '<button class="btn btn-danger btn-sm" onclick="AmanahApp.deleteTx(\'' + t.id + '\')">✕</button>' +
+            '</td></tr>';
+        }).join('');
+      }
+
+      // Groceries & Pantry
+      function calcGroceryStats() {
+        var items = state.groceryItems || [];
+        var mTotals = {};
+        var byItem = {};
+        items.forEach(function (g) {
+          var ym = (g.date || '').slice(0, 7);
+          var price = Number(g.price) || 0;
+          var qty = Number(g.qty) || 0;
+          if (ym) mTotals[ym] = (mTotals[ym] || 0) + price;
+          var key = (g.item || 'Grocery').trim();
+          if (!byItem[key]) byItem[key] = { name: key, total: 0, thisMonth: 0, qty: 0, unit: g.unit || 'kg' };
+          byItem[key].total += price;
+          byItem[key].qty += qty;
+          if (ym === state.selectedMonth) byItem[key].thisMonth += price;
+        });
+        var mKeys = Object.keys(mTotals);
+        var count = Math.max(1, mKeys.length);
+        var sumAll = mKeys.reduce(function (a, k) { return a + mTotals[k]; }, 0);
+        var avg = mKeys.length > 0 ? Math.round(sumAll / count) : 0;
+        var cur = mTotals[state.selectedMonth] || 0;
+        return { avg: avg, thisMonth: cur, monthCount: count, byItem: byItem };
+      }
+
+      function fillStaple(name, unit, price) {
+        document.getElementById('gr-name').value = name;
+        document.getElementById('gr-unit').value = unit;
+        document.getElementById('gr-qty').value = unit === 'g' ? 500 : 1;
+        document.getElementById('gr-price').value = price;
+      }
+
+      function addGrocery(e) {
+        e.preventDefault();
+        var item = document.getElementById('gr-name').value.trim();
+        var qty = parseFloat(document.getElementById('gr-qty').value) || 1;
+        var unit = document.getElementById('gr-unit').value;
+        var price = parseFloat(document.getElementById('gr-price').value) || 0;
+        var date = document.getElementById('gr-date').value;
+        var memId = document.getElementById('gr-mem').value;
+        var sync = document.getElementById('gr-sync').checked;
+        if (!item || price <= 0) return;
+
+        state.groceryItems.unshift({ id: 'g_' + Date.now(), date: date, item: item, qty: qty, unit: unit, price: price, memberId: memId });
+        if (sync) {
+          state.transactions.unshift({
+            id: 't_gr_' + Date.now(), date: date, memberId: memId, email: session.googleEmail || '',
+            direction: 'debited', category: 'food', amount: price, mode: 'UPI', note: 'Grocery: ' + item + ' (' + qty + ' ' + unit + ')'
+          });
+        }
+        document.getElementById('gr-name').value = '';
+        document.getElementById('gr-price').value = '';
+        saveState();
+        renderAll();
+        showToast('Logged ' + item + ' (' + fmtINR(price) + ')');
+      }
+
+      function deleteGrocery(id) {
+        state.groceryItems = state.groceryItems.filter(function (g) { return g.id !== id; });
+        saveState();
+        renderAll();
+      }
+
+      function setGroceryCap(val) {
+        state.strictGroceryCap = Math.max(0, parseFloat(val) || 0);
+        state.salaryPlan.allocations.food = state.strictGroceryCap;
+        saveState();
+        renderGroceries();
+      }
+
+      function lockCapToAverage() {
+        var st = calcGroceryStats();
+        if (st.avg <= 0) {
+          showToast('Add grocery items first to compute monthly average');
+          return;
+        }
+        state.strictGroceryCap = st.avg;
+        state.salaryPlan.allocations.food = st.avg;
+        saveState();
+        renderAll();
+        showToast('Strict Monthly Grocery Cap locked to ' + fmtINR(st.avg) + '!');
+      }
+
+      function renderGroceries() {
+        var ym = state.selectedMonth;
+        var st = calcGroceryStats();
+        var cap = Number(state.strictGroceryCap) || 0;
+        var left = cap - st.thisMonth;
+        var pct = cap > 0 ? Math.min(100, Math.round((st.thisMonth / cap) * 100)) : 0;
+        var over = cap > 0 && st.thisMonth > cap;
+
+        document.getElementById('gr-cap-inp').value = cap;
+        if (!document.getElementById('gr-date').value) document.getElementById('gr-date').value = todayISO();
+        document.getElementById('gr-mem').innerHTML = state.members.map(function (m) {
+          return '<option value="' + m.id + '"' + (m.id === state.activeMemberId ? ' selected' : '') + '>' + esc(m.name) + '</option>';
+        }).join('');
+
+        document.getElementById('grocery-kpis').innerHTML =
+          '<div class="kpi"><div class="kpi-lbl">Spent (' + fmtMonth(ym) + ')</div><div class="kpi-val" style="color:' + (over ? 'var(--red)' : 'var(--ink)') + ';">' + fmtINR(st.thisMonth) + '</div><div class="kpi-sub">' + pct + '% of strict cap</div></div>' +
+          '<div class="kpi emerald"><div class="kpi-lbl" style="color:var(--emerald-dark);">Monthly Average Grocery</div><div class="kpi-val" style="color:var(--emerald-dark);">' + fmtINR(st.avg) + '</div><div class="kpi-sub">Across ' + st.monthCount + ' month(s)</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">Strict Monthly Cap</div><div class="kpi-val">' + fmtINR(cap) + '</div><div class="kpi-sub">Synced with Groceries budget</div></div>' +
+          '<div class="kpi ' + (over ? '' : 'gold') + '"><div class="kpi-lbl">' + (over ? 'Over Strict Cap' : 'Safe Cap Remaining') + '</div><div class="kpi-val" style="color:' + (over ? 'var(--red)' : 'var(--gold-dark)') + ';">' + fmtINR(Math.abs(left)) + '</div><div class="kpi-sub">' + (over ? '⚠ Strict limit exceeded' : 'Within strict monthly limit') + '</div></div>';
+
+        document.getElementById('grocery-cap-bar').innerHTML =
+          '<div style="display:flex; justify-content:space-between; font-size:0.81rem; margin-bottom:0.35rem;">' +
+          '<span>Used <strong>' + fmtINR(st.thisMonth) + '</strong> of <strong>' + fmtINR(cap) + '</strong> Strict Cap</span>' +
+          '<span class="badge ' + (over ? 'b-red' : 'b-emerald') + '">' + (over ? 'Exceeded by ' + fmtINR(Math.abs(left)) : fmtINR(left) + ' Left') + '</span></div>' +
+          '<div class="bar-bg" style="height:11px;"><div class="bar-fg" style="width:' + pct + '%; background:' + (over ? 'var(--red)' : 'var(--emerald-bright)') + ';"></div></div>';
+
+        var itemArr = Object.keys(st.byItem).map(function (k) { return st.byItem[k]; }).sort(function (a, b) { return b.total - a.total; });
+        var flt = document.getElementById('gr-filter');
+        var curFlt = flt.value || 'ALL';
+        flt.innerHTML = '<option value="ALL">All Grocery Items</option>' + itemArr.map(function (it) {
+          return '<option value="' + esc(it.name) + '">' + esc(it.name) + '</option>';
+        }).join('');
+        flt.value = curFlt;
+
+        document.getElementById('grocery-avg-tbody').innerHTML = itemArr.length === 0
+          ? '<tr><td colspan="4" style="text-align:center; padding:1.4rem; color:var(--ink-muted);">No grocery items logged yet.</td></tr>'
+          : itemArr.map(function (it) {
+              var avgIt = Math.round(it.total / st.monthCount);
+              return '<tr><td><strong>' + esc(it.name) + '</strong></td>' +
+                '<td style="text-align:right;">' + fmtINR(it.thisMonth) + '</td>' +
+                '<td style="text-align:right; font-weight:800; color:var(--emerald-dark);">' + fmtINR(avgIt) + '/mo</td>' +
+                '<td style="text-align:right;">' + it.qty + ' ' + esc(it.unit) + '</td></tr>';
+            }).join('');
+
+        document.getElementById('gr-month-lbl').textContent = fmtMonth(ym);
+        var logs = state.groceryItems.filter(function (g) {
+          return (g.date || '').indexOf(ym) === 0 && (flt.value === 'ALL' || g.item === flt.value);
+        }).sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+
+        document.getElementById('grocery-log-tbody').innerHTML = logs.length === 0
+          ? '<tr><td colspan="6" style="text-align:center; padding:1.4rem; color:var(--ink-muted);">No purchases recorded for ' + fmtMonth(ym) + '.</td></tr>'
+          : logs.map(function (g) {
+              var m = getMember(g.memberId);
+              return '<tr><td>' + esc(g.date) + '</td><td><strong>' + esc(g.item) + '</strong></td><td>' + g.qty + ' ' + esc(g.unit) + '</td>' +
+                '<td><span class="badge b-warm">' + esc(m.name) + '</span></td>' +
+                '<td style="text-align:right; font-weight:800; color:var(--red);">−' + fmtINR(g.price) + '</td>' +
+                '<td style="text-align:right;"><button class="btn btn-danger btn-sm" onclick="AmanahApp.deleteGrocery(\'' + g.id + '\')">✕</button></td></tr>';
+            }).join('');
+      }
+
+      // Pocket Money Khatas
+      function getPocketStats(memId) {
+        if (!state.pocketKhatas[memId]) state.pocketKhatas[memId] = { personalSavings: 0, entries: [] };
+        var pk = state.pocketKhatas[memId];
+        var rec = 0, spent = 0;
+        pk.entries.forEach(function (e) {
+          if (e.type === 'received') rec += Number(e.amount) || 0;
+          else if (e.type === 'spent') spent += Number(e.amount) || 0;
+        });
+        var saved = Number(pk.personalSavings) || 0;
+        var avail = Math.max(0, rec - spent - saved);
+        return { received: rec, spent: spent, available: avail, personalSavings: saved, entries: pk.entries };
+      }
+
+      function openPocketFor(memId) {
+        state.selectedPocketId = memId;
+        switchTab('pocket');
+      }
+
+      function renderPocket() {
+        var targets = state.members.filter(function (m) { return m.id !== 'ahad'; });
+        if (targets.length === 0) targets = state.members;
+        if (!targets.some(function (m) { return m.id === state.selectedPocketId; })) {
+          state.selectedPocketId = targets[0].id;
+        }
+
+        document.getElementById('pocket-member-tabs').innerHTML = targets.map(function (m) {
+          var act = m.id === state.selectedPocketId ? 'btn-primary' : 'btn-outline';
+          return '<button type="button" class="btn ' + act + ' btn-sm" onclick="AmanahApp.openPocketFor(\'' + m.id + '\')">' + esc(m.name) + '\'s Pocket Khata</button>';
+        }).join('');
+
+        var mem = getMember(state.selectedPocketId);
+        var st = getPocketStats(mem.id);
+        document.getElementById('pk-form-head').textContent = 'Record Personal Spend in ' + mem.name + '\'s Pocket Khata';
+        if (!document.getElementById('pk-date').value) document.getElementById('pk-date').value = todayISO();
+
+        document.getElementById('pocket-kpis').innerHTML =
+          '<div class="kpi"><div class="kpi-lbl">Pocket Money Received</div><div class="kpi-val">' + fmtINR(st.received) + '</div><div class="kpi-sub">Total credited to ' + esc(mem.name) + '</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">Personal Spent</div><div class="kpi-val" style="color:var(--red);">' + fmtINR(st.spent) + '</div><div class="kpi-sub">Tracked in separate Khata</div></div>' +
+          '<div class="kpi gold"><div class="kpi-lbl" style="color:var(--gold-dark);">Unspent Cash Left</div><div class="kpi-val" style="color:var(--gold-dark);">' + fmtINR(st.available) + '</div><div class="kpi-sub">Available to spend or save</div></div>' +
+          '<div class="kpi emerald"><div class="kpi-lbl" style="color:var(--emerald-dark);">Personal Savings</div><div class="kpi-val" style="color:var(--emerald-dark);">' + fmtINR(st.personalSavings) + '</div><div class="kpi-sub">Saved from pocket money</div></div>';
+
+        var rows = st.entries.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+        document.getElementById('pocket-tbody').innerHTML = rows.length === 0
+          ? '<tr><td colspan="6" style="text-align:center; padding:1.4rem; color:var(--ink-muted);">No pocket money records for ' + esc(mem.name) + ' yet.</td></tr>'
+          : rows.map(function (e) {
+              var isRec = e.type === 'received';
+              var isSav = e.type === 'saved_sweep';
+              return '<tr><td>' + esc(e.date) + '</td>' +
+                '<td><span class="badge ' + (isRec ? 'b-emerald' : isSav ? 'b-gold' : 'b-red') + '">' + (isRec ? '+ Received' : isSav ? '💰 Saved' : '− Spent') + '</span></td>' +
+                '<td>' + esc(e.category) + '</td><td><strong>' + esc(e.note) + '</strong></td>' +
+                '<td style="text-align:right; font-weight:800;">' + (isRec ? '+' : '−') + fmtINR(e.amount) + '</td>' +
+                '<td style="text-align:right;"><button class="btn btn-danger btn-sm" onclick="AmanahApp.deletePocketEntry(\'' + mem.id + '\',\'' + e.id + '\')">✕</button></td></tr>';
+            }).join('');
+      }
+
+      function openGivePocketModal() {
+        var targets = state.members.filter(function (m) { return m.id !== 'ahad'; });
+        if (targets.length === 0) targets = state.members;
+        document.getElementById('gp-mem').innerHTML = targets.map(function (m) {
+          return '<option value="' + m.id + '">' + esc(m.name) + '</option>';
+        }).join('');
+        document.getElementById('gp-date').value = todayISO();
+        openModal('modal-give-pocket');
+      }
+
+      function submitGivePocket(e) {
+        e.preventDefault();
+        var memId = document.getElementById('gp-mem').value;
+        var amt = parseFloat(document.getElementById('gp-amt').value) || 0;
+        var dt = document.getElementById('gp-date').value;
+        var note = document.getElementById('gp-note').value.trim();
+        if (amt <= 0) return;
+
+        var recMem = getMember(memId);
+        state.transactions.unshift({
+          id: 't_pk_' + Date.now(), date: dt, memberId: state.activeMemberId, email: session.googleEmail || '',
+          direction: 'debited', category: 'pocket_transfer', amount: amt, mode: 'UPI', note: 'Pocket Money Given to ' + recMem.name + ': ' + note
+        });
+
+        if (!state.pocketKhatas[memId]) state.pocketKhatas[memId] = { personalSavings: 0, entries: [] };
+        state.pocketKhatas[memId].entries.unshift({
+          id: 'p_' + Date.now(), date: dt, type: 'received', category: 'Pocket Money Received', amount: amt, note: note
+        });
+
+        state.selectedPocketId = memId;
+        saveState();
+        closeModal('modal-give-pocket');
+        renderAll();
+        showToast('Gave ' + fmtINR(amt) + ' pocket money to ' + recMem.name + '!');
+      }
+
+      function addPocketSpend(e) {
+        e.preventDefault();
+        var memId = state.selectedPocketId;
+        var cat = document.getElementById('pk-cat').value;
+        var amt = parseFloat(document.getElementById('pk-amt').value) || 0;
+        var note = document.getElementById('pk-note').value.trim();
+        var dt = document.getElementById('pk-date').value;
+        if (amt <= 0) return;
+
+        if (!state.pocketKhatas[memId]) state.pocketKhatas[memId] = { personalSavings: 0, entries: [] };
+        state.pocketKhatas[memId].entries.unshift({
+          id: 'p_' + Date.now(), date: dt, type: 'spent', category: cat, amount: amt, note: note
+        });
+        document.getElementById('pk-amt').value = '';
+        document.getElementById('pk-note').value = '';
+        saveState();
+        renderAll();
+        showToast('Recorded ' + fmtINR(amt) + ' personal spend');
+      }
+
+      function sweepPocketToSavings() {
+        var memId = state.selectedPocketId;
+        var st = getPocketStats(memId);
+        if (st.available <= 0) {
+          showToast('No unspent pocket balance left to sweep');
+          return;
+        }
+        var amt = st.available;
+        state.pocketKhatas[memId].personalSavings = (Number(state.pocketKhatas[memId].personalSavings) || 0) + amt;
+        state.pocketKhatas[memId].entries.unshift({
+          id: 'p_sw_' + Date.now(), date: todayISO(), type: 'saved_sweep', category: 'Personal Savings', amount: amt, note: 'Swept leftover pocket money into Personal Savings'
+        });
+        saveState();
+        renderAll();
+        showToast('Swept ' + fmtINR(amt) + ' into Personal Savings!');
+      }
+
+      function deletePocketEntry(memId, entryId) {
+        if (!state.pocketKhatas[memId]) return;
+        state.pocketKhatas[memId].entries = state.pocketKhatas[memId].entries.filter(function (x) { return x.id !== entryId; });
+        saveState();
+        renderAll();
+      }
+
+      // Salary & Monthly Goals + 1st-of-Month Rollover
+      function renderSalary() {
+        var ym = state.selectedMonth;
+        document.getElementById('sal-month-lbl').textContent = fmtMonth(ym);
+        var sal = Number(state.salaryPlan.monthlySalary) || 0;
+        document.getElementById('sal-inp').value = sal;
+
+        var allocs = state.salaryPlan.allocations || {};
+        var totalAlloc = Object.keys(allocs).reduce(function (a, k) { return a + (Number(allocs[k]) || 0); }, 0);
+        var diff = sal - totalAlloc;
+
+        var bar = document.getElementById('sal-balance-notice');
+        if (diff === 0) {
+          bar.className = 'notice n-info';
+          bar.innerHTML = '<span>✓ <strong>Zero-Based Salary Balanced!</strong> Every rupee of ' + fmtINR(sal) + ' is allocated (₹0 unassigned).</span>';
+        } else if (diff > 0) {
+          bar.className = 'notice n-warn';
+          bar.innerHTML = '<span>💡 <strong>Unassigned Salary Left: ' + fmtINR(diff) + '</strong> — Allocate to Savings, Debt, or Household categories.</span>';
+        } else {
+          bar.className = 'notice n-danger';
+          bar.innerHTML = '<span>⚠ <strong>Over-Allocated by ' + fmtINR(Math.abs(diff)) + '</strong> — Reduce category goals or update salary.</span>';
+        }
+
+        var sum = monthSummary(ym);
+        var cats = CATEGORIES.filter(function (c) { return c.id !== 'income'; });
+        document.getElementById('sal-buckets-grid').innerHTML = cats.map(function (c) {
+          var goal = Number(allocs[c.id]) || 0;
+          var spent = sum.byCat[c.id] || 0;
+          var pct = goal > 0 ? Math.min(100, Math.round((spent / goal) * 100)) : 0;
+          return '<div style="padding:0.9rem; border:1px solid var(--border); border-radius:var(--r-md); background:var(--ivory-bg);">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">' +
+            '<strong style="font-size:0.87rem;">' + esc(c.name) + '</strong>' +
+            '<input type="number" class="inp" style="width:115px; text-align:right; font-weight:700;" value="' + goal + '" min="0" step="100" oninput="AmanahApp.updateBucket(\'' + c.id + '\',this.value)" /></div>' +
+            '<div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--ink-sub); margin-bottom:0.3rem;">' +
+            '<span>Debited: <strong>' + fmtINR(spent) + '</strong></span><span>Left: <strong>' + fmtINR(goal - spent) + '</strong></span></div>' +
+            '<div class="bar-bg"><div class="bar-fg" style="width:' + pct + '%; background:' + (spent > goal && goal > 0 ? 'var(--red)' : c.color) + ';"></div></div></div>';
+        }).join('');
+      }
+
+      function updateSalary(val) {
+        state.salaryPlan.monthlySalary = Math.max(0, parseFloat(val) || 0);
+        saveState();
+        renderSalary();
+      }
+
+      function updateBucket(catId, val) {
+        state.salaryPlan.allocations[catId] = Math.max(0, parseFloat(val) || 0);
+        if (catId === 'food') state.strictGroceryCap = state.salaryPlan.allocations.food;
+        saveState();
+        renderSalary();
+      }
+
+      function creditSalaryNow() {
+        var sal = Number(state.salaryPlan.monthlySalary) || 0;
+        if (sal <= 0) { showToast('Enter monthly salary amount first'); return; }
+        state.transactions.unshift({
+          id: 't_sal_' + Date.now(), date: state.selectedMonth + '-01', memberId: state.activeMemberId, email: session.googleEmail || '',
+          direction: 'credited', category: 'income', amount: sal, mode: 'Bank Transfer', note: 'Monthly Salary Credited (' + fmtMonth(state.selectedMonth) + ')'
+        });
+        saveState();
+        renderAll();
+        showToast('Credited +' + fmtINR(sal) + ' Salary!');
+      }
+
+      function openRolloverModal() {
+        var ym = state.selectedMonth;
+        var sum = monthSummary(ym);
+        var leftover = Math.max(0, sum.leftover);
+        var nextYm = mOffset(1, ym);
+
+        document.getElementById('ro-banner').innerHTML = '<span>Closing <strong>' + fmtMonth(ym) + '</strong> • Credited: <strong>' + fmtINR(sum.credited) + '</strong> • Debited: <strong>' + fmtINR(sum.debited) + '</strong> • Leftover to Sweep: <strong>' + fmtINR(leftover) + '</strong></span>';
+        document.getElementById('ro-next-month').value = nextYm;
+        document.getElementById('ro-sweep-amt').value = leftover;
+        document.getElementById('ro-sal-amt').value = state.salaryPlan.monthlySalary || 90000;
+
+        var cats = CATEGORIES.filter(function (c) { return c.id !== 'income'; });
+        document.getElementById('ro-goals-list').innerHTML = cats.map(function (c) {
+          var v = Number(state.salaryPlan.allocations[c.id]) || 0;
+          return '<div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; padding:0.4rem 0.6rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm);">' +
+            '<span style="font-size:0.77rem; font-weight:700;">' + esc(c.name) + '</span>' +
+            '<input type="number" class="inp ro-cat-inp" data-cat="' + c.id + '" value="' + v + '" min="0" step="100" style="width:100px; text-align:right; padding:0.3rem 0.45rem; font-weight:700;" oninput="AmanahApp.checkRolloverBalance()" /></div>';
+        }).join('');
+
+        checkRolloverBalance();
+        openModal('modal-rollover');
+      }
+
+      function checkRolloverBalance() {
+        var sal = parseFloat(document.getElementById('ro-sal-amt').value) || 0;
+        var sum = 0;
+        var inps = document.querySelectorAll('.ro-cat-inp');
+        for (var i = 0; i < inps.length; i++) sum += parseFloat(inps[i].value) || 0;
+        var diff = sal - sum;
+        var b = document.getElementById('ro-bal-badge');
+        if (diff === 0) { b.className = 'badge b-emerald'; b.textContent = 'Balanced (₹0 Left)'; }
+        else if (diff > 0) { b.className = 'badge b-gold'; b.textContent = fmtINR(diff) + ' Unallocated'; }
+        else { b.className = 'badge b-red'; b.textContent = 'Over by ' + fmtINR(Math.abs(diff)); }
+      }
+
+      function executeRollover(e) {
+        e.preventDefault();
+        var closingYm = state.selectedMonth;
+        var nextYm = document.getElementById('ro-next-month').value;
+        var sweep = Math.max(0, parseFloat(document.getElementById('ro-sweep-amt').value) || 0);
+        var newSal = Math.max(0, parseFloat(document.getElementById('ro-sal-amt').value) || 0);
+
+        if (state.closedMonths.indexOf(closingYm) === -1) state.closedMonths.push(closingYm);
+        if (sweep > 0) {
+          state.savingsWallet.balance = (Number(state.savingsWallet.balance) || 0) + sweep;
+          state.savingsWallet.lifetimeSaved = (Number(state.savingsWallet.lifetimeSaved) || 0) + sweep;
+          state.savingsWallet.ledger.unshift({
+            id: 'sw_' + Date.now(), date: nextYm + '-01', type: 'sweep', amount: sweep, note: 'Month-End Surplus Sweep (' + fmtMonth(closingYm) + ')'
+          });
+        }
+
+        state.salaryPlan.monthlySalary = newSal;
+        var inps = document.querySelectorAll('.ro-cat-inp');
+        for (var i = 0; i < inps.length; i++) {
+          var cid = inps[i].getAttribute('data-cat');
+          state.salaryPlan.allocations[cid] = Math.max(0, parseFloat(inps[i].value) || 0);
+        }
+        state.strictGroceryCap = state.salaryPlan.allocations.food || state.strictGroceryCap;
+
+        if (newSal > 0) {
+          state.transactions.unshift({
+            id: 't_sal_' + Date.now(), date: nextYm + '-01', memberId: state.activeMemberId, email: session.googleEmail || '',
+            direction: 'credited', category: 'income', amount: newSal, mode: 'Bank Transfer', note: '1st-of-Month Salary Credited (' + fmtMonth(nextYm) + ')'
+          });
+        }
+
+        state.selectedMonth = nextYm;
+        saveState();
+        closeModal('modal-rollover');
+        renderAll();
+        showToast('Swept ' + fmtINR(sweep) + ' to Savings Wallet & started ' + fmtMonth(nextYm) + '!');
+      }
+
+      // Debts & Rotation
+      function renderDebts() {
+        var tot = state.creditors.reduce(function (a, c) { return a + (Number(c.total) || 0); }, 0);
+        var paid = state.creditors.reduce(function (a, c) { return a + (Number(c.paid) || 0); }, 0);
+        var rem = Math.max(0, tot - paid);
+
+        document.getElementById('debt-kpis').innerHTML =
+          '<div class="kpi"><div class="kpi-lbl">Total Debt Owed</div><div class="kpi-val">' + fmtINR(tot) + '</div><div class="kpi-sub">' + state.creditors.length + ' creditor(s)</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">Total Repaid</div><div class="kpi-val" style="color:var(--emerald-bright);">' + fmtINR(paid) + '</div><div class="kpi-sub">' + (tot > 0 ? Math.round((paid / tot) * 100) : 0) + '% repaid</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">Remaining Debt Balance</div><div class="kpi-val" style="color:var(--red);">' + fmtINR(rem) + '</div><div class="kpi-sub">Savings Wallet: <strong>' + fmtINR(state.savingsWallet.balance) + '</strong></div></div>';
+
+        var flt = document.getElementById('rot-filter').value;
+        var m0 = state.selectedMonth;
+        var m1 = mOffset(1, m0);
+
+        var turns = state.rotations.filter(function (r) {
+          if (flt === 'THIS') return r.month === m0;
+          if (flt === 'NEXT') return r.month === m1;
+          return true;
+        }).sort(function (a, b) { return (a.month || '').localeCompare(b.month || '') || (a.dueDay - b.dueDay); });
+
+        document.getElementById('rot-list').innerHTML = turns.length === 0
+          ? '<div style="color:var(--ink-muted); font-size:0.84rem;">No scheduled turns for this filter.</div>'
+          : turns.map(function (r) {
+              var cred = state.creditors.find(function (c) { return c.id === r.creditorId; });
+              var cname = cred ? cred.name : 'Creditor';
+              var left = Math.max(0, r.amount - (r.paidAmount || 0));
+              var isPaid = r.status === 'paid' || left === 0;
+              return '<div style="padding:0.85rem 1rem; border:1px solid var(--border); background:' + (isPaid ? '#ecfdf5' : 'var(--ivory-bg)') + '; border-radius:var(--r-md); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">' +
+                '<div><span class="badge b-warm">' + fmtMonth(r.month) + ' • Due ' + r.dueDay + 'th</span> <strong>' + esc(cname) + '</strong> ' +
+                (isPaid ? '<span class="badge b-emerald">✓ Paid</span>' : '<span class="badge b-red">Due ' + fmtINR(left) + '</span>') +
+                '<div style="font-size:0.76rem; color:var(--ink-sub); margin-top:3px;">Planned: <strong>' + fmtINR(r.amount) + '</strong> ' + (r.note ? '• ' + esc(r.note) : '') + '</div></div>' +
+                '<div style="display:flex; gap:0.4rem;">' +
+                (!isPaid && cred ? '<button class="btn btn-primary btn-sm" onclick="AmanahApp.openPayDebtModal(\'' + cred.id + '\',\'' + r.id + '\',' + left + ')">Pay (' + fmtINR(left) + ')</button>' : '') +
+                '<button class="btn btn-danger btn-sm" onclick="AmanahApp.deleteTurn(\'' + r.id + '\')">✕</button></div></div>';
+            }).join('');
+
+        document.getElementById('cred-grid').innerHTML = state.creditors.length === 0
+          ? '<div style="color:var(--ink-muted); font-size:0.84rem;">No creditors added yet.</div>'
+          : state.creditors.map(function (c) {
+              var cRem = Math.max(0, (Number(c.total) || 0) - (Number(c.paid) || 0));
+              var pct = c.total > 0 ? Math.min(100, Math.round((c.paid / c.total) * 100)) : 100;
+              var hist = (c.history || []).slice(0, 3).map(function (h) {
+                return '<div style="font-size:0.72rem; color:var(--ink-sub);">• ' + esc(h.date) + ': Paid <strong>' + fmtINR(h.amount) + '</strong> (' + fmtINR(h.fromMonth || 0) + ' Month + ' + fmtINR(h.fromSavings || 0) + ' Savings)</div>';
+              }).join('');
+              return '<div style="padding:0.95rem; border:1px solid var(--border); border-radius:var(--r-md); background:var(--ivory-bg); display:flex; flex-direction:column; gap:0.55rem;">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center;"><strong>' + esc(c.name) + '</strong>' +
+                '<button class="btn btn-danger btn-sm" onclick="AmanahApp.deleteCreditor(\'' + c.id + '\')">✕</button></div>' +
+                '<div style="display:flex; justify-content:space-between; font-size:0.79rem;"><span>Total: <strong>' + fmtINR(c.total) + '</strong></span><span>Paid: <strong style="color:var(--emerald-bright);">' + fmtINR(c.paid) + '</strong></span><span>Left: <strong style="color:var(--red);">' + fmtINR(cRem) + '</strong></span></div>' +
+                '<div class="bar-bg"><div class="bar-fg" style="width:' + pct + '%; background:var(--gold);"></div></div>' +
+                (hist ? '<div style="background:var(--surface); padding:0.5rem; border-radius:var(--r-sm); border:1px solid var(--border);">' + hist + '</div>' : '') +
+                (cRem > 0 ? '<button class="btn btn-primary btn-sm" onclick="AmanahApp.openPayDebtModal(\'' + c.id + '\',\'\',' + cRem + ')">Pay (Month / Savings Split)</button>' : '<span class="badge b-emerald">✓ 100% Settled</span>') +
+                '</div>';
+            }).join('');
+      }
+
+      function addCreditor(e) {
+        e.preventDefault();
+        var name = document.getElementById('cr-name').value.trim();
+        var total = parseFloat(document.getElementById('cr-total').value) || 0;
+        var paid = Math.min(total, parseFloat(document.getElementById('cr-paid').value) || 0);
+        var day = parseInt(document.getElementById('cr-day').value, 10) || 5;
+        var auto = parseInt(document.getElementById('cr-auto').value, 10) || 0;
+        var id = 'c_' + Date.now();
+        state.creditors.unshift({
+          id: id, name: name, total: total, paid: paid, dueDay: day,
+          history: paid > 0 ? [{ date: todayISO(), amount: paid, fromMonth: paid, fromSavings: 0, note: 'Initial paid' }] : []
+        });
+        var rem = total - paid;
+        if (auto > 0 && rem > 0) {
+          var chunk = Math.ceil(rem / auto);
+          var alloc = 0;
+          for (var i = 0; i < auto; i++) {
+            var a = i === auto - 1 ? Math.max(0, rem - alloc) : Math.min(chunk, rem - alloc);
+            alloc += a;
+            if (a > 0) {
+              state.rotations.push({ id: 'r_' + Date.now() + '_' + i, creditorId: id, month: mOffset(i, state.selectedMonth), dueDay: day, amount: a, paidAmount: 0, status: 'pending', note: 'Turn ' + (i + 1) + ' of ' + auto });
+            }
+          }
+        }
+        saveState();
+        closeModal('modal-creditor');
+        renderAll();
+        showToast('Added creditor ' + name);
+      }
+
+      function deleteCreditor(id) {
+        state.creditors = state.creditors.filter(function (c) { return c.id !== id; });
+        state.rotations = state.rotations.filter(function (r) { return r.creditorId !== id; });
+        saveState();
+        renderAll();
+      }
+
+      function openScheduleModal() {
+        if (state.creditors.length === 0) { showToast('Add a creditor first'); openModal('modal-creditor'); return; }
+        document.getElementById('sc-cred').innerHTML = state.creditors.map(function (c) {
+          return '<option value="' + c.id + '">' + esc(c.name) + ' (Left: ' + fmtINR(Math.max(0, c.total - c.paid)) + ')</option>';
+        }).join('');
+        document.getElementById('sc-month').value = state.selectedMonth;
+        openModal('modal-schedule');
+      }
+
+      function addScheduleTurn(e) {
+        e.preventDefault();
+        state.rotations.push({
+          id: 'r_' + Date.now(),
+          creditorId: document.getElementById('sc-cred').value,
+          month: document.getElementById('sc-month').value,
+          dueDay: parseInt(document.getElementById('sc-day').value, 10) || 7,
+          amount: parseFloat(document.getElementById('sc-amt').value) || 0,
+          paidAmount: 0, status: 'pending',
+          note: document.getElementById('sc-note').value.trim()
+        });
+        saveState();
+        closeModal('modal-schedule');
+        renderAll();
+        showToast('Scheduled monthly turn');
+      }
+
+      function deleteTurn(id) {
+        state.rotations = state.rotations.filter(function (r) { return r.id !== id; });
+        saveState();
+        renderAll();
+      }
+
+      function openPayDebtModal(credId, turnId, suggested) {
+        var cred = state.creditors.find(function (c) { return c.id === credId; });
+        if (!cred) return;
+        var rem = Math.max(0, cred.total - cred.paid);
+        document.getElementById('pd-cred-id').value = credId;
+        document.getElementById('pd-turn-id').value = turnId || '';
+        document.getElementById('pd-banner').innerHTML = '<span>Paying <strong>' + esc(cred.name) + '</strong> • Remaining Debt: <strong>' + fmtINR(rem) + '</strong></span>';
+        document.getElementById('pd-m-amt').value = Math.min(rem, suggested || rem);
+        document.getElementById('pd-s-amt').value = 0;
+        document.getElementById('pd-avail-lbl').textContent = 'Available in Savings Wallet: ' + fmtINR(state.savingsWallet.balance);
+        document.getElementById('pd-date').value = todayISO();
+        document.getElementById('pd-mem').innerHTML = state.members.map(function (m) {
+          return '<option value="' + m.id + '"' + (m.id === state.activeMemberId ? ' selected' : '') + '>' + esc(m.name) + '</option>';
+        }).join('');
+        previewDebtSplit();
+        openModal('modal-pay-debt');
+      }
+
+      function previewDebtSplit() {
+        var mAmt = Math.max(0, parseFloat(document.getElementById('pd-m-amt').value) || 0);
+        var sAmt = Math.max(0, parseFloat(document.getElementById('pd-s-amt').value) || 0);
+        var avail = Number(state.savingsWallet.balance) || 0;
+        var warn = sAmt > avail ? '<div style="color:var(--red); font-weight:700; margin-top:4px;">⚠ Exceeds available Savings Wallet (' + fmtINR(avail) + ')</div>' : '';
+        document.getElementById('pd-split-box').innerHTML = 'Combined Debt Reduction: <strong style="color:var(--emerald-mid); font-size:1rem;">' + fmtINR(mAmt + sAmt) + '</strong> (' + fmtINR(mAmt) + ' Current Month + ' + fmtINR(sAmt) + ' Savings Wallet)' + warn;
+      }
+
+      function submitDebtPayment(e) {
+        e.preventDefault();
+        var credId = document.getElementById('pd-cred-id').value;
+        var turnId = document.getElementById('pd-turn-id').value;
+        var mAmt = Math.max(0, parseFloat(document.getElementById('pd-m-amt').value) || 0);
+        var sAmt = Math.max(0, parseFloat(document.getElementById('pd-s-amt').value) || 0);
+        var tot = mAmt + sAmt;
+        var dt = document.getElementById('pd-date').value;
+        var memId = document.getElementById('pd-mem').value;
+        var note = document.getElementById('pd-note').value.trim();
+
+        var cred = state.creditors.find(function (c) { return c.id === credId; });
+        if (!cred || tot <= 0) { showToast('Enter an amount to pay'); return; }
+        var avail = Number(state.savingsWallet.balance) || 0;
+        if (sAmt > avail) { showToast('Insufficient Savings Wallet balance'); return; }
+
+        cred.paid = Math.min(cred.total, (Number(cred.paid) || 0) + tot);
+        cred.history = cred.history || [];
+        cred.history.unshift({ date: dt, amount: tot, fromMonth: mAmt, fromSavings: sAmt, note: note || 'Debt payment' });
+
+        if (turnId) {
+          var t = state.rotations.find(function (r) { return r.id === turnId; });
+          if (t) {
+            t.paidAmount = (Number(t.paidAmount) || 0) + tot;
+            if (t.paidAmount >= t.amount || cred.paid >= cred.total) t.status = 'paid';
+          }
+        }
+        if (mAmt > 0) {
+          state.transactions.unshift({
+            id: 't_d_' + Date.now(), date: dt, memberId: memId, email: session.googleEmail || '',
+            direction: 'debited', category: 'debt', amount: mAmt, mode: 'Bank Transfer', note: 'Debt Paid to ' + cred.name + ' (Current Month)'
+          });
+        }
+        if (sAmt > 0) {
+          state.savingsWallet.balance = Math.max(0, avail - sAmt);
+          state.savingsWallet.ledger.unshift({
+            id: 'sw_d_' + Date.now(), date: dt, type: 'debt_use', amount: -sAmt, note: 'Paid toward ' + cred.name + ' from Savings Wallet'
+          });
+        }
+        saveState();
+        closeModal('modal-pay-debt');
+        renderAll();
+        showToast('Paid ' + fmtINR(tot) + ' to ' + cred.name + '!');
+      }
+
+      // Savings Wallet
+      function renderSavings() {
+        var bal = Number(state.savingsWallet.balance) || 0;
+        var goal = Number(state.savingsWallet.annualGoal) || 0;
+        var life = Number(state.savingsWallet.lifetimeSaved) || 0;
+        var yr = (state.selectedMonth || mOffset(0)).slice(0, 4);
+        var yrSaved = state.savingsWallet.ledger.filter(function (e) { return (e.date || '').indexOf(yr) === 0 && Number(e.amount) > 0; }).reduce(function (a, e) { return a + Number(e.amount); }, 0);
+        var reached = goal > 0 && yrSaved >= goal;
+        var pct = goal > 0 ? Math.min(100, Math.round((yrSaved / goal) * 100)) : 0;
+
+        document.getElementById('sav-yr-lbl').textContent = yr;
+        document.getElementById('sav-goal-inp').value = goal;
+
+        document.getElementById('sav-kpis').innerHTML =
+          '<div class="kpi emerald"><div class="kpi-lbl" style="color:var(--emerald-dark);">Available Savings Wallet</div><div class="kpi-val" style="color:var(--emerald-dark);">' + fmtINR(bal) + '</div><div class="kpi-sub">Ready to hold or pay debts</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">' + yr + ' Annual Savings Progress</div><div class="kpi-val">' + fmtINR(yrSaved) + '</div><div class="kpi-sub">' + (reached ? '🎉 Annual Goal Reached!' : fmtINR(Math.max(0, goal - yrSaved)) + ' left to reach ' + fmtINR(goal)) + '</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">Till-Date Lifetime Savings</div><div class="kpi-val" style="color:var(--emerald-dark);">' + fmtINR(life) + '</div><div class="kpi-sub">Cumulative across all years</div></div>';
+
+        document.getElementById('sav-goal-bar').innerHTML =
+          '<div style="display:flex; justify-content:space-between; font-size:0.81rem; margin-bottom:0.35rem;">' +
+          '<span><strong>' + pct + '%</strong> of ' + yr + ' Annual Goal Reached</span>' +
+          '<span class="badge ' + (reached ? 'b-emerald' : 'b-gold') + '">' + (reached ? '✓ Goal Reached!' : fmtINR(Math.max(0, goal - yrSaved)) + ' Left') + '</span></div>' +
+          '<div class="bar-bg" style="height:11px;"><div class="bar-fg" style="width:' + pct + '%; background:' + (reached ? 'var(--emerald-bright)' : 'var(--gold)') + ';"></div></div>';
+
+        var rows = state.savingsWallet.ledger.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+        document.getElementById('sav-tbody').innerHTML = rows.length === 0
+          ? '<tr><td colspan="3" style="text-align:center; padding:1.4rem; color:var(--ink-muted);">No Savings Wallet entries yet.</td></tr>'
+          : rows.map(function (e) {
+              var pos = Number(e.amount) >= 0;
+              return '<tr><td>' + esc(e.date) + '</td><td><strong>' + esc(e.note) + '</strong></td>' +
+                '<td style="text-align:right; font-weight:800; color:' + (pos ? 'var(--emerald-bright)' : 'var(--red)') + ';">' + (pos ? '+' : '−') + fmtINR(Math.abs(e.amount)) + '</td></tr>';
+            }).join('');
+      }
+
+      function updateAnnualGoal(v) {
+        state.savingsWallet.annualGoal = Math.max(0, parseFloat(v) || 0);
+        saveState();
+        renderSavings();
+      }
+
+      function openSavingsDeposit() {
+        document.getElementById('sd-date').value = todayISO();
+        openModal('modal-sav-deposit');
+      }
+
+      function submitSavingsDeposit(e) {
+        e.preventDefault();
+        var amt = parseFloat(document.getElementById('sd-amt').value) || 0;
+        var dt = document.getElementById('sd-date').value;
+        var note = document.getElementById('sd-note').value.trim();
+        var deb = document.getElementById('sd-debit').checked;
+        if (amt <= 0) return;
+
+        state.savingsWallet.balance = (Number(state.savingsWallet.balance) || 0) + amt;
+        state.savingsWallet.lifetimeSaved = (Number(state.savingsWallet.lifetimeSaved) || 0) + amt;
+        state.savingsWallet.ledger.unshift({ id: 'sw_' + Date.now(), date: dt, type: 'deposit', amount: amt, note: note });
+        if (deb) {
+          state.transactions.unshift({
+            id: 't_sv_' + Date.now(), date: dt, memberId: state.activeMemberId, email: session.googleEmail || '',
+            direction: 'debited', category: 'savings', amount: amt, mode: 'Bank Transfer', note: 'Saved to Wallet: ' + note
+          });
+        }
+        saveState();
+        closeModal('modal-sav-deposit');
+        renderAll();
+        showToast('Deposited ' + fmtINR(amt) + ' to Savings Wallet');
+      }
+
+      // Zakat & Sadaqah
+      var computedZakatVal = 0;
+
+      function calcZakat() {
+        var std = document.getElementById('zk-nisab').value;
+        var sr = parseFloat(document.getElementById('zk-srate').value) || 95;
+        var gr = parseFloat(document.getElementById('zk-grate').value) || 7850;
+        var nisab = std === 'silver' ? 612.36 * sr : 87.48 * gr;
+
+        var cash = parseFloat(document.getElementById('zk-cash').value) || 0;
+        var inv = parseFloat(document.getElementById('zk-inv').value) || 0;
+        var gg = parseFloat(document.getElementById('zk-gg').value) || 0;
+        var sg = parseFloat(document.getElementById('zk-sg').value) || 0;
+        var stock = parseFloat(document.getElementById('zk-stock').value) || 0;
+        var debt = parseFloat(document.getElementById('zk-debt').value) || 0;
+
+        var assets = cash + inv + (gg * gr) + (sg * sr) + stock;
+        var net = Math.max(0, assets - debt);
+        var elig = net >= nisab && nisab > 0;
+        computedZakatVal = elig ? Math.round(net * 0.025) : 0;
+
+        document.getElementById('zk-result').innerHTML =
+          '<div style="display:flex; justify-content:space-between; font-size:0.81rem; margin-bottom:4px;"><span>Nisab Threshold:</span><strong>' + fmtINR(Math.round(nisab)) + '</strong></div>' +
+          '<div style="display:flex; justify-content:space-between; font-size:0.81rem; margin-bottom:8px;"><span>Net Zakatable Wealth:</span><strong>' + fmtINR(Math.round(net)) + ' (' + (elig ? 'Above Nisab ✓' : 'Below Nisab') + ')</strong></div>' +
+          '<div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #fcd34d; padding-top:8px;">' +
+          '<div><div style="font-size:0.71rem; font-weight:700; color:var(--gold-dark);">2.5% ZAKAT DUE</div><div style="font-size:1.35rem; font-weight:800; color:var(--gold-dark);">' + fmtINR(computedZakatVal) + '</div></div>' +
+          '<button type="button" class="btn btn-gold btn-sm" onclick="AmanahApp.applyZakatTarget()">Set as Annual Zakat Obligation</button></div>';
+      }
+
+      function importDebtsZakat() {
+        var rem = state.creditors.reduce(function (a, c) { return a + Math.max(0, (Number(c.total) || 0) - (Number(c.paid) || 0)); }, 0);
+        document.getElementById('zk-debt').value = rem;
+        calcZakat();
+        showToast('Imported ' + fmtINR(rem) + ' remaining debts');
+      }
+
+      function applyZakatTarget() {
+        state.sacred.annualZakatDue = computedZakatVal;
+        saveState();
+        renderZakat();
+        renderDashboard();
+        showToast('Annual Zakat obligation set to ' + fmtINR(computedZakatVal));
+      }
+
+      function renderZakat() {
+        var due = Number(state.sacred.annualZakatDue) || 0;
+        var paid = state.sacred.entries.filter(function (e) { return e.type === 'zakat'; }).reduce(function (a, e) { return a + (Number(e.amount) || 0); }, 0);
+        var rem = Math.max(0, due - paid);
+        var sad = state.sacred.entries.filter(function (e) { return e.type === 'sadaqah'; }).reduce(function (a, e) { return a + (Number(e.amount) || 0); }, 0);
+
+        document.getElementById('sacred-kpis').innerHTML =
+          '<div class="kpi gold"><div class="kpi-lbl" style="color:var(--gold-dark);">Annual Zakat Obligation</div><div class="kpi-val" style="color:var(--gold-dark);">' + fmtINR(due) + '</div><div class="kpi-sub">Paid: ' + fmtINR(paid) + ' • Due: <strong>' + fmtINR(rem) + '</strong></div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">Sadaqah Reserve Jar</div><div class="kpi-val" style="color:var(--emerald-dark);">' + fmtINR(state.sacred.sadaqahBoxBalance) + '</div><div class="kpi-sub">Isolated voluntary charity jar</div></div>' +
+          '<div class="kpi"><div class="kpi-lbl">Total Sadaqah Given</div><div class="kpi-val">' + fmtINR(sad) + '</div><div class="kpi-sub">100% separate from household Khata</div></div>';
+
+        var pct = due > 0 ? Math.min(100, Math.round((paid / due) * 100)) : 100;
+        document.getElementById('zk-prog-bar').innerHTML =
+          '<div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:4px;"><span>Zakat Fulfillment</span><strong>' + pct + '% (' + fmtINR(paid) + ' / ' + fmtINR(due) + ')</strong></div>' +
+          '<div class="bar-bg"><div class="bar-fg" style="width:' + pct + '%; background:var(--gold);"></div></div>';
+
+        var rows = state.sacred.entries.slice().sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); });
+        document.getElementById('sacred-tbody').innerHTML = rows.map(function (e) {
+          var isZ = e.type === 'zakat';
+          var isR = e.type === 'sadaqah_reserve';
+          return '<tr><td>' + esc(e.date) + '</td><td><span class="badge ' + (isZ ? 'b-gold' : isR ? 'b-emerald' : 'b-warm') + '">' + (isZ ? 'Zakat' : isR ? '+ Jar' : 'Sadaqah') + '</span></td>' +
+            '<td><strong>' + esc(e.note) + '</strong><div style="font-size:0.7rem; color:var(--ink-muted);">' + esc(e.category) + '</div></td>' +
+            '<td>' + esc(getMember(e.memberId).name) + '</td><td style="text-align:right; font-weight:800; color:var(--gold-dark);">' + fmtINR(e.amount) + '</td>' +
+            '<td><button class="btn btn-danger btn-sm" onclick="AmanahApp.deleteSacred(\'' + e.id + '\')">✕</button></td></tr>';
+        }).join('');
+
+        calcZakat();
+      }
+
+      function openSacredModal() {
+        document.getElementById('sac-date').value = todayISO();
+        document.getElementById('sac-mem').innerHTML = state.members.map(function (m) {
+          return '<option value="' + m.id + '"' + (m.id === state.activeMemberId ? ' selected' : '') + '>' + esc(m.name) + '</option>';
+        }).join('');
+        openModal('modal-sacred');
+      }
+
+      function addSacredEntry(e) {
+        e.preventDefault();
+        var type = document.getElementById('sac-type').value;
+        var amt = parseFloat(document.getElementById('sac-amt').value) || 0;
+        var dt = document.getElementById('sac-date').value;
+        var memId = document.getElementById('sac-mem').value;
+        var cat = document.getElementById('sac-cat').value;
+        var note = document.getElementById('sac-note').value.trim();
+        if (amt <= 0) return;
+
+        state.sacred.entries.unshift({ id: 's_' + Date.now(), date: dt, type: type, amount: amt, category: cat, memberId: memId, note: note });
+        if (type === 'sadaqah_reserve') state.sacred.sadaqahBoxBalance = (Number(state.sacred.sadaqahBoxBalance) || 0) + amt;
+        else if (type === 'sadaqah') state.sacred.sadaqahBoxBalance = Math.max(0, (Number(state.sacred.sadaqahBoxBalance) || 0) - amt);
+
+        saveState();
+        closeModal('modal-sacred');
+        renderAll();
+        showToast('Saved to Isolated Sacred Ledger');
+      }
+
+      function deleteSacred(id) {
+        state.sacred.entries = state.sacred.entries.filter(function (e) { return e.id !== id; });
+        saveState();
+        renderAll();
+      }
+
+      // Transaction Modal & Members
+      function setTxModalDir(dir) {
+        document.getElementById('tx-dir').value = dir;
+        document.getElementById('tx-m-debit').className = dir === 'debited' ? 'dc-opt debit-on' : 'dc-opt';
+        document.getElementById('tx-m-credit').className = dir === 'credited' ? 'dc-opt credit-on' : 'dc-opt';
+      }
+
+      function openTxModal(editId, prefill) {
+        document.getElementById('tx-cat').innerHTML = CATEGORIES.filter(function (c) { return c.id !== 'sacred'; }).map(function (c) {
+          return '<option value="' + c.id + '">' + esc(c.name) + '</option>';
+        }).join('');
+        document.getElementById('tx-mem').innerHTML = state.members.map(function (m) {
+          return '<option value="' + m.id + '">' + esc(m.name) + '</option>';
+        }).join('');
+
+        if (editId) {
+          var tx = state.transactions.find(function (t) { return t.id === editId; });
+          if (!tx) return;
+          document.getElementById('tx-m-title').textContent = 'Edit Khata Entry';
+          document.getElementById('tx-edit-id').value = tx.id;
+          setTxModalDir(tx.direction || 'debited');
+          document.getElementById('tx-amt').value = tx.amount;
+          document.getElementById('tx-cat').value = tx.category;
+          document.getElementById('tx-mem').value = tx.memberId;
+          document.getElementById('tx-date').value = tx.date;
+          document.getElementById('tx-mode').value = tx.mode || 'UPI';
+          document.getElementById('tx-note').value = tx.note;
+        } else {
+          document.getElementById('tx-m-title').textContent = 'Record Khata Entry';
+          document.getElementById('tx-edit-id').value = '';
+          setTxModalDir(prefill ? prefill.dir : 'debited');
+          document.getElementById('tx-amt').value = prefill && prefill.amount > 0 ? prefill.amount : '';
+          document.getElementById('tx-cat').value = prefill && prefill.cat !== 'sacred' ? prefill.cat : 'food';
+          document.getElementById('tx-mem').value = prefill ? prefill.memId : state.activeMemberId;
+          document.getElementById('tx-date').value = todayISO();
+          document.getElementById('tx-mode').value = 'UPI';
+          document.getElementById('tx-note').value = prefill ? prefill.note : '';
+        }
+        openModal('modal-tx');
+      }
+
+      function saveTxModal(e) {
+        e.preventDefault();
+        var editId = document.getElementById('tx-edit-id').value;
+        var entry = {
+          id: editId || ('t_' + Date.now()),
+          direction: document.getElementById('tx-dir').value,
+          amount: parseFloat(document.getElementById('tx-amt').value) || 0,
+          category: document.getElementById('tx-cat').value,
+          memberId: document.getElementById('tx-mem').value,
+          email: session.googleEmail || '',
+          date: document.getElementById('tx-date').value,
+          mode: document.getElementById('tx-mode').value,
+          note: document.getElementById('tx-note').value.trim()
+        };
+        if (editId) {
+          var idx = state.transactions.findIndex(function (t) { return t.id === editId; });
+          if (idx !== -1) state.transactions[idx] = entry;
+          showToast('Khata entry updated');
+        } else {
+          state.transactions.unshift(entry);
+          showToast('Khata entry recorded');
+        }
+        saveState();
+        closeModal('modal-tx');
+        renderAll();
+      }
+
+      function deleteTx(id) {
+        state.transactions = state.transactions.filter(function (t) { return t.id !== id; });
+        saveState();
+        renderAll();
+        showToast('Entry deleted');
+      }
+
+      function openMemberModal() {
+        document.getElementById('mem-list-box').innerHTML = state.members.map(function (m) {
+          return '<div style="display:flex; justify-content:space-between; align-items:center; padding:0.5rem 0.7rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--r-sm);">' +
+            '<span><strong>' + esc(m.name) + '</strong> <span class="badge b-warm">' + esc(m.roleLabel || '') + '</span></span>' +
+            (state.members.length > 1 ? '<button class="btn btn-danger btn-sm" onclick="AmanahApp.removeMember(\'' + m.id + '\')">✕</button>' : '') + '</div>';
+        }).join('');
+        openModal('modal-member');
+      }
+
+      function addMember(e) {
+        e.preventDefault();
+        var name = document.getElementById('nm-name').value.trim();
+        var role = document.getElementById('nm-role').value.trim() || 'Family';
+        if (!name) return;
+        var id = 'm_' + Date.now();
+        state.members.push({ id: id, name: name, roleLabel: role, color: '#0d9488' });
+        state.activeMemberId = id;
+        saveState();
+        closeModal('modal-member');
+        renderAll();
+        showToast('Added ' + name);
+      }
+
+      function removeMember(id) {
+        if (state.members.length <= 1) return;
+        state.members = state.members.filter(function (m) { return m.id !== id; });
+        if (state.activeMemberId === id) state.activeMemberId = state.members[0].id;
+        saveState();
+        openMemberModal();
+        renderAll();
+      }
+
+      // Sync, Sharing, Export & PWA Install
+      function openSyncModal() {
+        document.getElementById('sync-grp-lbl').textContent = session.groupId || 'FAM-AHAD-786';
+        openModal('modal-sync');
+      }
+
+      function copyToClipboard(text, successMsg) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+
+      function copyFamilySyncLink() {
+        try {
+          var encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+          var url = window.location.href.split('?')[0] + '?sync=' + encoded;
+          copyToClipboard(url, 'Family Sync Link copied! Wife & Kids can open it.');
+        } catch (e) {
+          showToast('Use Export JSON Backup to share large ledgers');
+        }
+      }
+
+      function copyCleanFriendLink() {
+        var url = window.location.href.split('?')[0] + '?newgroup=1';
+        copyToClipboard(url, 'Clean Friend Link copied! Friends will create their own private group.');
+      }
+
+      var deferredInstall = null;
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredInstall = e;
+        var box = document.getElementById('pwa-direct-box');
+        if (box) box.style.display = 'block';
+      });
+
+      function openInstallModal() { openModal('modal-install'); }
+
+      function triggerNativeInstall() {
+        if (!deferredInstall) return;
+        deferredInstall.prompt();
+        deferredInstall = null;
+        closeModal('modal-install');
+      }
+
+      function exportCSV() {
+        var lines = ['Date,Flow,Member,GoogleEmail,Category,Particulars,Amount'];
+        state.transactions.forEach(function (t) {
+          lines.push([
+            t.date, t.direction, '"' + getMember(t.memberId).name + '"', '"' + (t.email || '') + '"',
+            '"' + getCategory(t.category).name + '"', '"' + (t.note || '').replace(/"/g, '""') + '"',
+            t.direction === 'credited' ? t.amount : -Math.abs(t.amount)
+          ].join(','));
+        });
+        var blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Amanah_Khata_' + todayISO() + '.csv';
+        a.click();
+        showToast('CSV exported');
+      }
+
+      function exportJSON() {
+        var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'Amanah_Backup_' + session.groupId + '_' + todayISO() + '.json';
+        a.click();
+        showToast('Full JSON Backup downloaded');
+      }
+
+      function importJSON(e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var parsed = JSON.parse(ev.target.result);
+            if (parsed && Array.isArray(parsed.members)) {
+              state = parsed;
+              saveState();
+              renderAll();
+              showToast('Backup restored!');
+            }
+          } catch (err) {
+            showToast('Invalid JSON backup file');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      }
+
+      function loadDemoData() {
+        state = buildStarterData();
+        saveState();
+        closeModal('modal-reset');
+        renderAll();
+        showToast('Starter family data loaded');
+      }
+
+      function clearToZero() {
+        var fresh = buildStarterData();
+        fresh.transactions = [];
+        fresh.groceryItems = [];
+        fresh.creditors = [];
+        fresh.rotations = [];
+        fresh.savingsWallet = { balance: 0, annualGoal: 120000, lifetimeSaved: 0, ledger: [] };
+        fresh.pocketKhatas = { wife: { personalSavings: 0, entries: [] }, kids: { personalSavings: 0, entries: [] } };
+        fresh.sacred = { annualZakatDue: 0, sadaqahBoxBalance: 0, entries: [] };
+        state = fresh;
+        saveState();
+        closeModal('modal-reset');
+        renderAll();
+        showToast('Fresh ₹0 ledger ready!');
+      }
+
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function renderAll() {
+        renderHeaderAndSidebar();
+        renderDashboard();
+        renderLedger();
+        renderGroceries();
+        renderPocket();
+        renderSalary();
+        renderDebts();
+        renderSavings();
+        renderZakat();
+      }
+
+      // Expose clean public controller on window
+      window.AmanahApp = {
+        switchTab: switchTab,
+        setMonth: setMonth,
+        selectMember: selectMember,
+        openGateway: openGateway,
+        closeGateway: closeGateway,
+        saveGoogleProfile: saveGoogleProfile,
+        setGwMode: setGwMode,
+        pickGwRole: pickGwRole,
+        submitGateway: submitGateway,
+        setSmartDir: setSmartDir,
+        previewSmart: previewSmart,
+        commitSmart: commitSmart,
+        editSmartModal: editSmartModal,
+        renderLedger: renderLedger,
+        openTxModal: openTxModal,
+        setTxModalDir: setTxModalDir,
+        saveTxModal: saveTxModal,
+        deleteTx: deleteTx,
+        fillStaple: fillStaple,
+        addGrocery: addGrocery,
+        deleteGrocery: deleteGrocery,
+        setGroceryCap: setGroceryCap,
+        lockCapToAverage: lockCapToAverage,
+        renderGroceries: renderGroceries,
+        openPocketFor: openPocketFor,
+        openGivePocketModal: openGivePocketModal,
+        submitGivePocket: submitGivePocket,
+        addPocketSpend: addPocketSpend,
+        sweepPocketToSavings: sweepPocketToSavings,
+        deletePocketEntry: deletePocketEntry,
+        updateSalary: updateSalary,
+        updateBucket: updateBucket,
+        creditSalaryNow: creditSalaryNow,
+        openRolloverModal: openRolloverModal,
+        checkRolloverBalance: checkRolloverBalance,
+        executeRollover: executeRollover,
+        renderDebts: renderDebts,
+        addCreditor: addCreditor,
+        deleteCreditor: deleteCreditor,
+        openScheduleModal: openScheduleModal,
+        addScheduleTurn: addScheduleTurn,
+        deleteTurn: deleteTurn,
+        openPayDebtModal: openPayDebtModal,
+        previewDebtSplit: previewDebtSplit,
+        submitDebtPayment: submitDebtPayment,
+        updateAnnualGoal: updateAnnualGoal,
+        openSavingsDeposit: openSavingsDeposit,
+        submitSavingsDeposit: submitSavingsDeposit,
+        calcZakat: calcZakat,
+        importDebtsZakat: importDebtsZakat,
+        applyZakatTarget: applyZakatTarget,
+        openSacredModal: openSacredModal,
+        addSacredEntry: addSacredEntry,
+        deleteSacred: deleteSacred,
+        openMemberModal: openMemberModal,
+        addMember: addMember,
+        removeMember: removeMember,
+        openSyncModal: openSyncModal,
+        copyFamilySyncLink: copyFamilySyncLink,
+        copyCleanFriendLink: copyCleanFriendLink,
+        openInstallModal: openInstallModal,
+        triggerNativeInstall: triggerNativeInstall,
+        exportCSV: exportCSV,
+        exportJSON: exportJSON,
+        importJSON: importJSON,
+        loadDemoData: loadDemoData,
+        clearToZero: clearToZero,
+        openModal: openModal,
+        closeModal: closeModal
+      };
+
+      // Boot immediately on DOM ready
+      function boot() {
+        switchTab(state.activeTab || 'dashboard');
+        if (!session.hasEnteredOnce) {
+          openGateway(true);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js").catch(function (err) {
+          console.warn("Service worker registration failed:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
